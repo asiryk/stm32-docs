@@ -1,0 +1,1454 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>STM32</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-0392ca55.css">
+        <link rel="stylesheet" href="css/chrome-fc474251.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-587b038f.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-f21aa6dc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">STM32</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="stm32-bare-metal-docs--index"><a class="header" href="#stm32-bare-metal-docs--index">STM32 bare-metal docs — index</a></h1>
+<p>Working reference for writing <strong>register-level C (no CubeIDE / no HAL)</strong> for two targets. Optimized for fast lookup, not for reading cover-to-cover.</p>
+<h2 id="targets"><a class="header" href="#targets">Targets</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Dir</th><th>Chip</th><th>Core</th><th>Clock</th><th>Role</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="l432kc"><code>l432kc/</code></a></td><td>STM32L432KC (Nucleo-L432KC)</td><td>Cortex-M4F</td><td>≤80 MHz</td><td>dev/learn board, on-board ST-Link. <strong>Safe board to experiment on.</strong></td></tr>
+<tr><td><a href="f745"><code>f745/</code></a></td><td>STM32F745 (Flywoo GOKU GN745 AIO V3)</td><td>Cortex-M7</td><td>216 MHz</td><td>flight controller, 4-in-1 AM32 ESC, DJI O4. Real target.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Start with <a href="#bare-metal-toolchain-no-cubeide-no-hal"><code>toolchain.md</code></a> (build/flash, linker, startup, register idiom).</p>
+<h2 id="how-these-docs-are-structured"><a class="header" href="#how-these-docs-are-structured">How these docs are structured</a></h2>
+<p>Each target dir has numbered cheat-sheets (curated, code-first) + a <code>_src/</code> of raw greppable sources:</p>
+<pre><code>00-board  01-memory-map  02-rcc-clocks  03-gpio  04-nvic-systick
+05-uart   06-spi  07-i2c  08-timers  09-adc  10-dma  cheatsheet.md
+</code></pre>
+<p>The two chips share most peripheral IP (USART/SPI/I2C/GPIO/TIM register models are nearly identical). The L432 docs explain mechanics in full; the F745 docs reference them and focus on F7 differences (caches, TCM/DMA, 216 MHz over-drive, board pinout).</p>
+<h2 id="source-of-truth-in-each-_src"><a class="header" href="#source-of-truth-in-each-_src">Source of truth (in each <code>_src/</code>)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>File</th><th>What</th><th>Use for</th></tr>
+</thead>
+<tbody>
+<tr><td><code>stm32*.h</code> (CMSIS device header)</td><td><strong>authoritative</strong> register structs, <code>*_BASE</code>, bit macros, <code>IRQn</code></td><td>exact addresses/bits/IRQs — grep this first</td></tr>
+<tr><td><code>system_stm32*.c</code></td><td>ST clock-init template</td><td>reference only (F7 default HSE=25 MHz ≠ our 8 MHz)</td></tr>
+<tr><td><code>rm0394-reference.txt</code> (L432 only)</td><td>full RM0394 reference manual</td><td>peripheral procedures, bit-field meaning</td></tr>
+<tr><td><code>datasheet.txt</code> (L432)</td><td>DS11451</td><td><strong>pin alternate-function tables</strong>, electrical</td></tr>
+<tr><td><code>pm0214-cortexm4.txt</code> (L432)</td><td>Cortex-M4 prog manual</td><td>core/NVIC/SysTick/instructions</td></tr>
+<tr><td><code>um1956-nucleo32.txt</code>, <code>an2606</code>, <code>an3155</code></td><td>Nucleo board, serial bootloader</td><td>board wiring, USART/DFU flashing</td></tr>
+<tr><td><code>hwdef-flywoo-f745.txt</code>, <code>betaflight-flywoof745aio.config</code> (F745)</td><td><strong>canonical board pinout</strong></td><td>which pin = which peripheral/DMA on the FC</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="f745-reference-manual-note"><a class="header" href="#f745-reference-manual-note">F745 reference-manual note</a></h3>
+<p>ST’s CDN blocks automated PDF download (bot management — every <code>st.com/resource/...</code> request times out). So <strong>RM0385 / DS11532 / PM0253 were not vendored as PDFs.</strong> Substitutes in use:</p>
+<ul>
+<li>Register/bit/IRQ truth → <code>f745/_src/stm32f745xx.h</code> (CMSIS, generated from ST’s own data — as authoritative as the manual for addresses).</li>
+<li>Peripheral <em>procedures</em> → L432 RM0394 dump (same peripheral IP for USART/SPI/I2C/TIM/DMA/GPIO) + the curated F745 docs.</li>
+<li>If you want the prose PDFs, download manually in a browser: RM0385 (STM32F75x/F74x reference manual), STM32F745xx datasheet, PM0253 (Cortex-M7 prog manual), and drop them in <code>f745/_src/</code> — then <code>pdftotext -layout</code> them.</li>
+</ul>
+<h2 id="grep-cookbook-run-from-a-target-dir"><a class="header" href="#grep-cookbook-run-from-a-target-dir">Grep cookbook (run from a target dir)</a></h2>
+<pre><code>grep "define USART1_BASE" _src/stm32f745xx.h          # base address
+grep -A40 "} SPI_TypeDef"  _src/stm32f745xx.h          # register offsets in struct order
+grep "SPI_CR1_BR" _src/stm32f745xx.h                   # bit position/mask
+grep "_IRQn" _src/stm32f745xx.h                        # interrupt numbers
+grep -niE "PA9|PA10" _src/datasheet.txt | grep USART   # (L432) pin AF lookup
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="bare-metal-toolchain-no-cubeide-no-hal"><a class="header" href="#bare-metal-toolchain-no-cubeide-no-hal">Bare-metal toolchain (no CubeIDE, no HAL)</a></h1>
+<p>GCC + OpenOCD, register-level C. Same flow for both boards; only the <code>-mcpu</code>/<code>-mfpu</code>, linker memory, and OpenOCD target differ.</p>
+<h2 id="install-macos"><a class="header" href="#install-macos">Install (macOS)</a></h2>
+<pre><code>brew install --cask gcc-arm-embedded     # arm-none-eabi-gcc
+brew install openocd
+</code></pre>
+<h2 id="register-access-idiom"><a class="header" href="#register-access-idiom">Register access idiom</a></h2>
+<p>Use ST’s <strong>CMSIS device headers</strong> already vendored in <code>_src/</code>:</p>
+<ul>
+<li>L432: <code>l432kc/_src/stm32l432xx.h</code> (+ core_cm4.h from CMSIS-Core)</li>
+<li>F745: <code>f745/_src/stm32f745xx.h</code> (+ core_cm7.h)</li>
+</ul>
+<p>These give <code>RCC</code>, <code>GPIOA</code>, <code>USART1</code>, every <code>*_BASE</code>, every bit macro (<code>USART_CR1_UE</code>), and the <code>IRQn_Type</code> enum — machine-generated, authoritative. Define the device macro and include the family header (<code>stm32l4xx.h</code> / <code>stm32f7xx.h</code>) or include the device header directly. You also need CMSIS-Core (<code>core_cm4.h</code>/<code>core_cm7.h</code>, <code>cmsis_gcc.h</code>) — fetch from <code>github.com/ARM-software/CMSIS_5</code> <code>CMSIS/Core/Include</code> if not present.</p>
+<p>No HAL. No <code>stm32xx_hal_*.c</code>. Write to registers directly per the per-peripheral docs.</p>
+<h2 id="per-target-build-flags"><a class="header" href="#per-target-build-flags">Per-target build flags</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th></th><th>L432KC</th><th>F745</th></tr>
+</thead>
+<tbody>
+<tr><td>cpu</td><td><code>-mcpu=cortex-m4</code></td><td><code>-mcpu=cortex-m7</code></td></tr>
+<tr><td>fpu</td><td><code>-mfpu=fpv4-sp-d16</code></td><td><code>-mfpu=fpv5-d16</code></td></tr>
+<tr><td>float-abi</td><td><code>-mfloat-abi=hard</code></td><td><code>-mfloat-abi=hard</code></td></tr>
+<tr><td>define</td><td><code>-DSTM32L432xx</code></td><td><code>-DSTM32F745xx</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Common: <code>-mthumb -Wall -O2 -ffunction-sections -fdata-sections -Wl,--gc-sections -nostartfiles -T link.ld</code>.</p>
+<h2 id="startup-minimal"><a class="header" href="#startup-minimal">Startup (minimal)</a></h2>
+<p>You need: vector table (initial MSP, Reset_Handler, then handlers), a <code>Reset_Handler</code> that copies <code>.data</code> from flash to RAM, zeroes <code>.bss</code>, (M7: optionally enable FPU/caches), calls <code>main</code>. Either:</p>
+<ul>
+<li>write a tiny <code>startup.c</code> with a <code>__attribute__((section(".isr_vector")))</code> array of function pointers, or</li>
+<li>use ST’s <code>startup_stm32l432xx.s</code> / <code>startup_stm32f745xx.s</code> (GCC variants in the CMSIS device repos under <code>Source/Templates/gcc/</code>).</li>
+</ul>
+<p>The <code>SystemInit()</code> / <code>system_stm32*.c</code> templates are in <code>_src/</code> for reference (note: F7 template defaults <code>HSE_VALUE</code> to 25 MHz — <strong>this board is 8 MHz</strong>, set your own PLL per <code>f745/02-rcc-clocks.md</code>).</p>
+<h2 id="linker-script-memory-the-only-board-specific-part"><a class="header" href="#linker-script-memory-the-only-board-specific-part">Linker script memory (the only board-specific part)</a></h2>
+<pre><code class="language-ld">/* L432KC */
+MEMORY {
+  FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 256K
+  RAM   (rwx) : ORIGIN = 0x20000000, LENGTH = 64K   /* SRAM1+SRAM2 contiguous */
+}
+</code></pre>
+<pre><code class="language-ld">/* F745 */
+MEMORY {
+  FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 1024K
+  DTCM  (rwx) : ORIGIN = 0x20000000, LENGTH = 64K    /* stack/fast data, NOT DMA */
+  RAM   (rwx) : ORIGIN = 0x20010000, LENGTH = 256K   /* SRAM1+SRAM2 - put DMA buffers here */
+}
+</code></pre>
+<p>Place <code>.isr_vector</code> at flash start; <code>_estack</code> at top of RAM (F745: top of DTCM). On F745 keep DMA buffers in a section linked into <code>RAM</code> (SRAM1), never DTCM — see <code>f745/01-memory-map.md</code>.</p>
+<h2 id="flash--debug-with-openocd"><a class="header" href="#flash--debug-with-openocd">Flash + debug with OpenOCD</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th></th><th>L432KC (Nucleo, on-board ST-Link)</th><th>F745 (Flywoo, external ST-Link on SWD pads)</th></tr>
+</thead>
+<tbody>
+<tr><td>cfg</td><td><code>-f interface/stlink.cfg -f target/stm32l4x.cfg</code></td><td><code>-f interface/stlink.cfg -f target/stm32f7x.cfg</code></td></tr>
+</tbody>
+</table>
+</div>
+<pre><code># flash
+openocd -f interface/stlink.cfg -f target/stm32l4x.cfg \
+  -c "program firmware.elf verify reset exit"
+# debug (terminal 1 server, terminal 2 gdb)
+openocd -f interface/stlink.cfg -f target/stm32f7x.cfg
+arm-none-eabi-gdb firmware.elf -ex "target extended-remote :3333"
+</code></pre>
+<blockquote>
+<p><strong>Flywoo F745 caution:</strong> it boots Betaflight/AM32 from factory and the bootloader reserves the first flash sectors. Flashing your own firmware overwrites the FC firmware — make sure you can recover via DFU (BOOT pin / USB) before erasing. The L432KC Nucleo is the safe board to learn on.</p>
+</blockquote>
+<h2 id="convert--inspect"><a class="header" href="#convert--inspect">Convert / inspect</a></h2>
+<pre><code>arm-none-eabi-objcopy -O binary firmware.elf firmware.bin
+arm-none-eabi-size firmware.elf
+arm-none-eabi-objdump -d firmware.elf | less
+</code></pre>
+<h2 id="suggested-project-skeleton"><a class="header" href="#suggested-project-skeleton">Suggested project skeleton</a></h2>
+<pre><code>project/
+  link.ld
+  startup.c            # vector table + Reset_Handler
+  system.c             # clock setup (from f745/02 or l432kc/02)
+  main.c
+  cmsis/               # core_cmX.h, cmsis_gcc.h, device header (copy from _src or CMSIS_5)
+  Makefile             # arm-none-eabi-gcc with flags above
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="nucleo-l432kc--board-overview"><a class="header" href="#nucleo-l432kc--board-overview">Nucleo-L432KC — board overview</a></h1>
+<p><strong>MCU:</strong> STM32L432KC — Cortex-M4F @ up to 80 MHz, 256 KB flash, 64 KB SRAM (48 KB SRAM1 + 16 KB SRAM2), FPU (single precision), MPU.
+<strong>Board:</strong> STM32 Nucleo-32 (MB1180 ref board), UM1956. Onboard ST-LINK/V2-1 (USB Micro-B), Arduino Nano headers.
+Sources: <code>_src/datasheet.txt</code> (DS11451), <code>_src/rm0394-reference.txt</code> (RM0394), <code>_src/um1956-nucleo32.txt</code>, <code>_src/stm32l432xx.h</code> (CMSIS).</p>
+<h2 id="whats-on-the-board"><a class="header" href="#whats-on-the-board">What’s on the board</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Function</th><th>Pin</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td>User LED <strong>LD3</strong> (green)</td><td><strong>PB3</strong></td><td>active high. The “hello world” blink target.</td></tr>
+<tr><td>ST-LINK Virtual COM (VCP)</td><td><strong>PA2 = USART2_TX</strong>, <strong>PA15 = USART2_RX</strong></td><td>default via SB2/SB3 ON. printf-debug over USB.</td></tr>
+<tr><td>SWD debug</td><td>PA13 (SWDIO), PA14 (SWCLK)</td><td>ST-LINK on-board, no external probe needed.</td></tr>
+<tr><td>Arduino D1/D0</td><td>PA9 / PA10 = USART1_TX/RX</td><td>header UART if you want a second port.</td></tr>
+<tr><td>Boot</td><td>BOOT0 via…</td><td>L432 boots from flash by default; system bootloader via nBOOT0 option bit / BOOT0 pin.</td></tr>
+<tr><td>32 kHz LSE crystal</td><td>PC14/PC15</td><td>for RTC (check board fit).</td></tr>
+<tr><td>No HSE crystal</td><td>—</td><td>board has <strong>no external HSE</strong>; clock from MSI/HSI16 + PLL.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="power--programming"><a class="header" href="#power--programming">Power / programming</a></h2>
+<ul>
+<li>Powered over USB (ST-LINK). Default current limit: SB1 OFF = 300 mA max.</li>
+<li>Program/debug via on-board ST-LINK over SWD. Use OpenOCD <code>target/stm32l4x.cfg</code> + <code>interface/stlink.cfg</code>. See <code>../toolchain.md</code>.</li>
+<li>No external oscillator → max clock comes from internal HSI16 (16 MHz) feeding the PLL up to 80 MHz, or MSI.</li>
+</ul>
+<h2 id="first-thing-to-know-constants"><a class="header" href="#first-thing-to-know-constants">First-thing-to-know constants</a></h2>
+<ul>
+<li>Flash origin <code>0x08000000</code>, length 256 KB. SRAM1 origin <code>0x20000000</code> (48 KB); SRAM2 <code>0x10000000</code>/<code>0x2000C000</code> alias (16 KB).</li>
+<li>Reset clock: <strong>MSI @ 4 MHz, flash 0 wait states</strong>, all peripherals off (must enable in RCC).</li>
+<li>Vector table at <code>0x08000000</code> (start of flash) after reset.</li>
+</ul>
+<p>See <code>01-memory-map.md</code> for full address map, <code>02-rcc-clocks.md</code> to get to 80 MHz.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stm32l432kc--memory--peripheral-map"><a class="header" href="#stm32l432kc--memory--peripheral-map">STM32L432KC — memory &amp; peripheral map</a></h1>
+<p>All base addresses verified against <code>_src/stm32l432xx.h</code> (CMSIS, authoritative) and RM0394 §2.2.2.</p>
+<h2 id="system-memory"><a class="header" href="#system-memory">System memory</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Region</th><th>Base</th><th>Size</th></tr>
+</thead>
+<tbody>
+<tr><td>Flash (code)</td><td><code>0x0800_0000</code></td><td>256 KB</td></tr>
+<tr><td>System memory (bootloader ROM)</td><td><code>0x1FFF_0000</code></td><td>28 KB</td></tr>
+<tr><td>Option bytes</td><td><code>0x1FFF_7800</code></td><td>—</td></tr>
+<tr><td>SRAM1</td><td><code>0x2000_0000</code></td><td>48 KB</td></tr>
+<tr><td>SRAM2</td><td><code>0x1000_0000</code> (also aliased <code>0x2000_C000</code>)</td><td>16 KB</td></tr>
+<tr><td>Peripherals</td><td><code>0x4000_0000</code></td><td>—</td></tr>
+<tr><td>Cortex-M4 internal (SCB/NVIC/SysTick)</td><td><code>0xE000_0000</code></td><td>PPB</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="peripheral-bus-bases-from-cmsis-header"><a class="header" href="#peripheral-bus-bases-from-cmsis-header">Peripheral bus bases (from CMSIS header)</a></h2>
+<pre><code>PERIPH_BASE      = 0x40000000
+APB1PERIPH_BASE  = 0x40000000
+APB2PERIPH_BASE  = 0x40010000
+AHB1PERIPH_BASE  = 0x40020000
+AHB2PERIPH_BASE  = 0x48000000   (GPIO lives here)
+</code></pre>
+<h2 id="most-used-peripheral-base-addresses"><a class="header" href="#most-used-peripheral-base-addresses">Most-used peripheral base addresses</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Peripheral</th><th>Base</th><th>Bus</th></tr>
+</thead>
+<tbody>
+<tr><td>TIM2</td><td><code>0x4000_0000</code></td><td>APB1</td></tr>
+<tr><td>TIM6 / TIM7</td><td><code>0x4000_1000</code> / <code>0x4000_1400</code></td><td>APB1</td></tr>
+<tr><td>USART2</td><td><code>0x4000_4400</code></td><td>APB1</td></tr>
+<tr><td>I2C1</td><td><code>0x4000_5400</code></td><td>APB1</td></tr>
+<tr><td>PWR</td><td><code>0x4000_7000</code></td><td>APB1</td></tr>
+<tr><td>SYSCFG</td><td><code>0x4001_0000</code></td><td>APB2</td></tr>
+<tr><td>USART1</td><td><code>0x4001_3800</code></td><td>APB2</td></tr>
+<tr><td>SPI1</td><td><code>0x4001_3000</code></td><td>APB2</td></tr>
+<tr><td>TIM1</td><td><code>0x4001_2C00</code></td><td>APB2</td></tr>
+<tr><td>TIM15/16</td><td><code>0x4001_4000</code> / <code>0x4001_4400</code></td><td>APB2</td></tr>
+<tr><td>DMA1 / DMA2</td><td><code>0x4002_0000</code> / <code>0x4002_0400</code></td><td>AHB1</td></tr>
+<tr><td>RCC</td><td><code>0x4002_1000</code></td><td>AHB1</td></tr>
+<tr><td>FLASH (registers)</td><td><code>0x4002_2000</code></td><td>AHB1</td></tr>
+<tr><td>GPIOA…GPIOH</td><td><code>0x4800_0000</code> + <code>0x400</code>×port</td><td>AHB2</td></tr>
+<tr><td>ADC1</td><td><code>0x5004_0000</code></td><td>AHB2</td></tr>
+</tbody>
+</table>
+</div>
+<p>GPIO port stride = <code>0x400</code>: GPIOA <code>0x4800_0000</code>, GPIOB <code>0x4800_0400</code>, GPIOC <code>0x4800_0800</code>, GPIOH <code>0x4800_1C00</code>.</p>
+<h2 id="to-find-anything-else"><a class="header" href="#to-find-anything-else">To find anything else</a></h2>
+<p>Grep the CMSIS header for the exact base/offset/bitmask:</p>
+<pre><code>grep "define SPI1_BASE" _src/stm32l432xx.h
+grep -A40 "} USART_TypeDef" _src/stm32l432xx.h     # register struct + offsets
+grep "USART_CR1_UE" _src/stm32l432xx.h             # bit position macros
+</code></pre>
+<p>The header is the ground truth for register layout; RM0394 dump (<code>_src/rm0394-reference.txt</code>) for prose/procedures and bit-field meanings.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stm32l432kc--rcc--clocks"><a class="header" href="#stm32l432kc--rcc--clocks">STM32L432KC — RCC / clocks</a></h1>
+<p>RCC base <code>0x4002_1000</code>. CMSIS: <code>RCC-&gt;...</code>. Ref: RM0394 §6. The board has <strong>no HSE</strong>, so use HSI16 (or MSI) as PLL source.</p>
+<h2 id="reset-state"><a class="header" href="#reset-state">Reset state</a></h2>
+<ul>
+<li>SYSCLK = <strong>MSI @ 4 MHz</strong>, flash 0 WS, PLL off, most peripheral clocks <strong>gated</strong> (you must enable each).</li>
+<li>Every peripheral needs its bus clock enabled in <code>RCC-&gt;AHBxENR</code> / <code>RCC-&gt;APBxENR</code> before its registers respond.</li>
+</ul>
+<h2 id="clock-sources"><a class="header" href="#clock-sources">Clock sources</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Source</th><th>Freq</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td>MSI</td><td>100 kHz–48 MHz (default 4 MHz)</td><td>RC, can be PLL source, can autotrim to LSE</td></tr>
+<tr><td>HSI16</td><td>16 MHz</td><td>RC, good PLL source on this board</td></tr>
+<tr><td>LSE</td><td>32.768 kHz</td><td>needs crystal, for RTC</td></tr>
+<tr><td>LSI</td><td>~32 kHz</td><td>RC, for IWDG/RTC</td></tr>
+<tr><td>PLL</td><td>up to 80 MHz</td><td>(HSI16 or MSI) × N / (M, R)</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="target-80-mhz-from-hsi16-recommended-on-nucleo-l432kc"><a class="header" href="#target-80-mhz-from-hsi16-recommended-on-nucleo-l432kc">Target: 80 MHz from HSI16 (recommended on Nucleo-L432KC)</a></h2>
+<p>PLL: f_VCO = f_in × (N/M); SYSCLK = f_VCO / R.
+With HSI16 (16 MHz): M=1, N=10, R=2 → VCO=160 MHz → SYSCLK = 80 MHz.</p>
+<p><strong>Sequence (order matters):</strong></p>
+<ol>
+<li>Set flash latency <strong>first</strong> (going faster): <code>FLASH-&gt;ACR</code>: <code>LATENCY = 4 WS</code> (≤80 MHz), enable prefetch/ICEN/DCEN. Read back to confirm.</li>
+<li>Enable HSI16: <code>RCC-&gt;CR |= RCC_CR_HSION</code>; wait <code>RCC_CR_HSIRDY</code>.</li>
+<li>Configure PLL while <strong>off</strong>: <code>RCC-&gt;PLLCFGR</code>: <code>PLLSRC=HSI16(0b10)</code>, <code>PLLM=1</code> (field=0), <code>PLLN=10</code>, <code>PLLR=2</code> (field=00), set <code>PLLREN</code>.</li>
+<li><code>RCC-&gt;CR |= RCC_CR_PLLON</code>; wait <code>RCC_CR_PLLRDY</code>.</li>
+<li>Set bus prescalers (keep APB1/APB2 ≤ 80 MHz): <code>RCC-&gt;CFGR</code>: <code>HPRE=/1</code>, <code>PPRE1=/1</code>, <code>PPRE2=/1</code>.</li>
+<li>Switch: <code>RCC-&gt;CFGR |= RCC_CFGR_SW_PLL</code>; wait until <code>((RCC-&gt;CFGR &amp; RCC_CFGR_SWS) == RCC_CFGR_SWS_PLL)</code>.</li>
+</ol>
+<blockquote>
+<p>If <code>VOS</code> (PWR-&gt;CR1) is Range 2, 80 MHz is not allowed — ensure <strong>Range 1</strong> (reset default) for 80 MHz.</p>
+</blockquote>
+<pre><code class="language-c">// HSI16 -&gt; PLL -&gt; 80 MHz
+FLASH-&gt;ACR = FLASH_ACR_LATENCY_4WS | FLASH_ACR_PRFTEN | FLASH_ACR_ICEN | FLASH_ACR_DCEN;
+RCC-&gt;CR |= RCC_CR_HSION;            while(!(RCC-&gt;CR &amp; RCC_CR_HSIRDY));
+RCC-&gt;PLLCFGR = (2&lt;&lt;RCC_PLLCFGR_PLLSRC_Pos)   // 0b10 = HSI16
+             | (0&lt;&lt;RCC_PLLCFGR_PLLM_Pos)     // /1
+             | (10&lt;&lt;RCC_PLLCFGR_PLLN_Pos)    // x10
+             | (0&lt;&lt;RCC_PLLCFGR_PLLR_Pos)     // /2
+             | RCC_PLLCFGR_PLLREN;
+RCC-&gt;CR |= RCC_CR_PLLON;            while(!(RCC-&gt;CR &amp; RCC_CR_PLLRDY));
+RCC-&gt;CFGR = (RCC-&gt;CFGR &amp; ~RCC_CFGR_SW) | RCC_CFGR_SW_PLL;
+while((RCC-&gt;CFGR &amp; RCC_CFGR_SWS) != RCC_CFGR_SWS_PLL);
+// SystemCoreClock = 80000000
+</code></pre>
+<h2 id="peripheral-clock-enables-the-gotcha-that-wastes-hours"><a class="header" href="#peripheral-clock-enables-the-gotcha-that-wastes-hours">Peripheral clock enables (the gotcha that wastes hours)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Peripheral</th><th>Enable bit</th></tr>
+</thead>
+<tbody>
+<tr><td>GPIOA…H</td><td>`RCC-&gt;AHB2ENR</td></tr>
+<tr><td>DMA1/2</td><td>`RCC-&gt;AHB1ENR</td></tr>
+<tr><td>USART2</td><td>`RCC-&gt;APB1ENR1</td></tr>
+<tr><td>USART1</td><td>`RCC-&gt;APB2ENR</td></tr>
+<tr><td>SPI1</td><td>`RCC-&gt;APB2ENR</td></tr>
+<tr><td>I2C1</td><td>`RCC-&gt;APB1ENR1</td></tr>
+<tr><td>TIM2</td><td>`RCC-&gt;APB1ENR1</td></tr>
+<tr><td>TIM1</td><td>`RCC-&gt;APB2ENR</td></tr>
+<tr><td>ADC</td><td>`RCC-&gt;AHB2ENR</td></tr>
+<tr><td>PWR</td><td>`RCC-&gt;APB1ENR1</td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p>Note L4 splits APB1 into <code>APB1ENR1</code>/<code>APB1ENR2</code>. Grep <code>_src/stm32l432xx.h</code> for the exact <code>RCC_APB1ENR1_*</code> name.</p>
+</blockquote>
+<p>Peripheral clock <strong>mux</strong> for USART/I2C/ADC is in <code>RCC-&gt;CCIPR</code> (default = PCLK). ADC clock source via <code>RCC-&gt;CCIPR ADCSEL</code> (use SYSCLK or PLLSAI1).</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stm32l432kc--gpio"><a class="header" href="#stm32l432kc--gpio">STM32L432KC — GPIO</a></h1>
+<p>GPIO on AHB2, base <code>0x4800_0000</code>, port stride <code>0x400</code>. Ref RM0394 §8. CMSIS: <code>GPIOA-&gt;...</code>.
+<strong>Always enable the port clock first:</strong> <code>RCC-&gt;AHB2ENR |= RCC_AHB2ENR_GPIOBEN;</code></p>
+<h2 id="registers-per-port-32-bit"><a class="header" href="#registers-per-port-32-bit">Registers (per port, 32-bit)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Reg</th><th>Off</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>MODER</td><td>0x00</td><td>2 bits/pin: 00 input, 01 output, <strong>10 alternate fn</strong>, 11 analog (reset: analog for most)</td></tr>
+<tr><td>OTYPER</td><td>0x04</td><td>1 bit/pin: 0 push-pull, 1 open-drain</td></tr>
+<tr><td>OSPEEDR</td><td>0x08</td><td>2 bits/pin: 00 low … 11 very high</td></tr>
+<tr><td>PUPDR</td><td>0x0C</td><td>2 bits/pin: 00 none, 01 pull-up, 10 pull-down</td></tr>
+<tr><td>IDR</td><td>0x10</td><td>read input</td></tr>
+<tr><td>ODR</td><td>0x14</td><td>read/write output</td></tr>
+<tr><td><strong>BSRR</strong></td><td>0x18</td><td>atomic set (low 16) / reset (high 16) — use this for output</td></tr>
+<tr><td>AFRL/AFRH</td><td>0x20/0x24</td><td>4 bits/pin: alternate function AF0–AF15</td></tr>
+<tr><td>BRR</td><td>0x28</td><td>atomic reset</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="output-led-on-pb3"><a class="header" href="#output-led-on-pb3">Output (LED on PB3)</a></h2>
+<pre><code class="language-c">RCC-&gt;AHB2ENR |= RCC_AHB2ENR_GPIOBEN;
+GPIOB-&gt;MODER  = (GPIOB-&gt;MODER &amp; ~(3u&lt;&lt;(3*2))) | (1u&lt;&lt;(3*2)); // PB3 = output
+GPIOB-&gt;OTYPER &amp;= ~(1u&lt;&lt;3);                                    // push-pull
+// drive:
+GPIOB-&gt;BSRR = (1u&lt;&lt;3);        // set PB3 high  (LED on)
+GPIOB-&gt;BSRR = (1u&lt;&lt;(3+16));   // reset PB3 low (LED off)
+GPIOB-&gt;ODR ^= (1u&lt;&lt;3);       // toggle
+</code></pre>
+<h2 id="alternate-function-eg-usart2-on-pa2pa15"><a class="header" href="#alternate-function-eg-usart2-on-pa2pa15">Alternate function (e.g. USART2 on PA2/PA15)</a></h2>
+<ol>
+<li><code>MODER</code> pin = <code>10</code> (AF).</li>
+<li>Select AF number in <code>AFRL</code> (pins 0–7) or <code>AFRH</code> (pins 8–15), 4 bits/pin.</li>
+<li>Set OTYPER/OSPEEDR/PUPDR as the peripheral needs.</li>
+</ol>
+<pre><code class="language-c">// PA2 -&gt; USART2_TX (AF7)
+RCC-&gt;AHB2ENR |= RCC_AHB2ENR_GPIOAEN;
+GPIOA-&gt;MODER = (GPIOA-&gt;MODER &amp; ~(3u&lt;&lt;(2*2))) | (2u&lt;&lt;(2*2));   // AF mode
+GPIOA-&gt;AFR[0] = (GPIOA-&gt;AFR[0] &amp; ~(0xFu&lt;&lt;(2*4))) | (7u&lt;&lt;(2*4)); // AF7 on pin2
+GPIOA-&gt;OSPEEDR |= (3u&lt;&lt;(2*2));                                 // very high speed
+</code></pre>
+<p><strong>Finding AF numbers:</strong> the AF mapping (which AF# = which peripheral per pin) is in the <strong>datasheet</strong> “Alternate function” table, not the RM. Grep:</p>
+<pre><code>grep -niE "PA2|PA15|PA9" _src/datasheet.txt | grep -i USART
+</code></pre>
+<p>Common: USART1/2/3 = AF7, SPI1 = AF5, I2C1 = AF4, TIM1/2 = AF1.</p>
+<h2 id="reading-a-pin--button"><a class="header" href="#reading-a-pin--button">Reading a pin / button</a></h2>
+<pre><code class="language-c">GPIOx-&gt;MODER  = ... input (00);
+GPIOx-&gt;PUPDR  = ... pull-up (01);
+if (GPIOx-&gt;IDR &amp; (1u&lt;&lt;pin)) { ... }
+</code></pre>
+<p>EXTI external interrupts: route pin→EXTI line via <code>SYSCFG-&gt;EXTICR[]</code>, then EXTI IMR/RTSR/FTSR + NVIC. See <code>04-nvic-systick.md</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stm32l432kc--nvic-systick-exti-cortex-m4-core"><a class="header" href="#stm32l432kc--nvic-systick-exti-cortex-m4-core">STM32L432KC — NVIC, SysTick, EXTI (Cortex-M4 core)</a></h1>
+<p>Core peripherals at PPB <code>0xE000_0000</code>. Defined in CMSIS <code>core_cm4.h</code> (<code>NVIC-&gt;</code>, <code>SysTick-&gt;</code>, <code>SCB-&gt;</code>). Ref: PM0214 (<code>_src/pm0214-cortexm4.txt</code>).</p>
+<h2 id="vector-table"><a class="header" href="#vector-table">Vector table</a></h2>
+<ul>
+<li>At reset, VTOR = 0 → vectors read from <code>0x0000_0000</code> which aliases flash <code>0x0800_0000</code>.</li>
+<li>Entry 0 = initial MSP, entry 1 = Reset_Handler, then 14 system exceptions, then IRQ0… in <code>RCC</code>/peripheral order.</li>
+<li>IRQ numbers: grep <code>_src/stm32l432xx.h</code> for the <code>IRQn_Type</code> enum (e.g. <code>USART2_IRQn</code>, <code>EXTI0_IRQn</code>, <code>DMA1_Channel1_IRQn</code>, <code>TIM2_IRQn</code>).</li>
+</ul>
+<h2 id="enable-an-interrupt"><a class="header" href="#enable-an-interrupt">Enable an interrupt</a></h2>
+<pre><code class="language-c">NVIC_SetPriority(USART2_IRQn, 5);   // priority (lower = higher urgency)
+NVIC_EnableIRQ(USART2_IRQn);        // NVIC-&gt;ISER
+__enable_irq();                     // global (cps), usually already on after reset
+</code></pre>
+<p>ISR name must match the vector table symbol (e.g. <code>void USART2_IRQHandler(void)</code>), provided by your startup file. Priority grouping via <code>SCB-&gt;AIRCR</code> (default: all bits = preemption).</p>
+<h2 id="systick-1-ms-tick"><a class="header" href="#systick-1-ms-tick">SysTick (1 ms tick)</a></h2>
+<p>24-bit down-counter from core clock. At 80 MHz, 1 ms = 80000 ticks.</p>
+<pre><code class="language-c">SysTick-&gt;LOAD = 80000u - 1u;
+SysTick-&gt;VAL  = 0;
+SysTick-&gt;CTRL = SysTick_CTRL_CLKSOURCE_Msk   // use HCLK (not HCLK/8)
+              | SysTick_CTRL_TICKINT_Msk      // IRQ on reload
+              | SysTick_CTRL_ENABLE_Msk;
+// void SysTick_Handler(void){ ms_ticks++; }
+</code></pre>
+<p>For blocking microsecond delays without IRQ, you can busy-poll <code>SysTick-&gt;VAL</code> or use <code>DWT-&gt;CYCCNT</code> (enable via <code>CoreDebug-&gt;DEMCR |= TRCENA</code>, <code>DWT-&gt;CTRL |= 1</code>).</p>
+<h2 id="exti-pin-interrupt"><a class="header" href="#exti-pin-interrupt">EXTI (pin interrupt)</a></h2>
+<ol>
+<li><code>RCC-&gt;APB2ENR |= RCC_APB2ENR_SYSCFGEN;</code></li>
+<li>Map pin’s port to EXTI line: <code>SYSCFG-&gt;EXTICR[pin/4]</code> field <code>(pin%4)*4</code> = port index (A=0,B=1,…).</li>
+<li><code>EXTI-&gt;IMR1 |= (1&lt;&lt;pin);</code> unmask. Edge: <code>EXTI-&gt;RTSR1</code> (rising) / <code>EXTI-&gt;FTSR1</code> (falling).</li>
+<li><code>NVIC_EnableIRQ(EXTIx_IRQn);</code> — lines 0–4 have own IRQ; 5–9 share <code>EXTI9_5_IRQn</code>; 10–15 share <code>EXTI15_10_IRQn</code>.</li>
+<li>In handler: clear pending <code>EXTI-&gt;PR1 = (1&lt;&lt;pin);</code> (write 1 to clear).</li>
+</ol>
+<h2 id="fpu"><a class="header" href="#fpu">FPU</a></h2>
+<p>M4F FPU is enabled by startup (CPACR CP10/CP11 full access). If writing your own startup: <code>SCB-&gt;CPACR |= (0xF&lt;&lt;20);</code>. Build with <code>-mfpu=fpv4-sp-d16 -mfloat-abi=hard</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stm32l432kc--usartuart"><a class="header" href="#stm32l432kc--usartuart">STM32L432KC — USART/UART</a></h1>
+<p>USART2 = <code>0x4000_4400</code> (APB1), wired to the <strong>ST-LINK Virtual COM port</strong> on PA2(TX)/PA15(RX) — best printf channel. USART1 = <code>0x4001_3800</code> (APB2), on Arduino D1/D0 (PA9/PA10). Ref RM0394 §38. CMSIS <code>USART2-&gt;</code>.</p>
+<h2 id="register-essentials"><a class="header" href="#register-essentials">Register essentials</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Reg</th><th>Off</th><th>Key bits</th></tr>
+</thead>
+<tbody>
+<tr><td>CR1</td><td>0x00</td><td>UE(0) enable, RE(2) rx, TE(3) tx, RXNEIE(5), TXEIE(7), M0(12)/M1(28) word length, OVER8(15)</td></tr>
+<tr><td>CR2</td><td>0x04</td><td>STOP[13:12]</td></tr>
+<tr><td>CR3</td><td>0x08</td><td>DMAR(6) rx DMA, DMAT(7) tx DMA</td></tr>
+<tr><td>BRR</td><td>0x0C</td><td>baud divisor</td></tr>
+<tr><td>ISR</td><td>0x1C</td><td>TXE/TXFNF(7), TC(6), RXNE/RXFNE(5), ORE(3)</td></tr>
+<tr><td>RDR</td><td>0x24</td><td>read received byte</td></tr>
+<tr><td>TDR</td><td>0x28</td><td>write byte to send</td></tr>
+</tbody>
+</table>
+</div>
+<p>Note: L4 USART is the “modern” version — <code>ISR</code>/<code>RDR</code>/<code>TDR</code> (not the old F1 <code>SR</code>/<code>DR</code>).</p>
+<h2 id="baud-rate"><a class="header" href="#baud-rate">Baud rate</a></h2>
+<p>Oversampling 16 (OVER8=0): <code>BRR = f_CK / baud</code>, where f_CK is the USART kernel clock (default = APB clock via <code>RCC-&gt;CCIPR</code>).
+At PCLK1 = 80 MHz, 115200 baud → <code>BRR = 80000000/115200 ≈ 694</code> (0x2B6).</p>
+<h2 id="init-usart2-115200-8n1-polled"><a class="header" href="#init-usart2-115200-8n1-polled">Init (USART2, 115200 8N1, polled)</a></h2>
+<pre><code class="language-c">RCC-&gt;APB1ENR1 |= RCC_APB1ENR1_USART2EN;
+RCC-&gt;AHB2ENR  |= RCC_AHB2ENR_GPIOAEN;
+// PA2=AF7 TX, PA15=AF3 RX  (check datasheet AF table!)
+GPIOA-&gt;MODER = (GPIOA-&gt;MODER &amp; ~((3u&lt;&lt;(2*2))|(3u&lt;&lt;(15*2)))) | (2u&lt;&lt;(2*2))|(2u&lt;&lt;(15*2));
+GPIOA-&gt;AFR[0] = (GPIOA-&gt;AFR[0] &amp; ~(0xFu&lt;&lt;(2*4)))  | (7u&lt;&lt;(2*4));   // PA2 AF7
+GPIOA-&gt;AFR[1] = (GPIOA-&gt;AFR[1] &amp; ~(0xFu&lt;&lt;((15-8)*4))) | (3u&lt;&lt;((15-8)*4)); // PA15 AF3
+USART2-&gt;BRR = 80000000u/115200u;
+USART2-&gt;CR1 = USART_CR1_TE | USART_CR1_RE | USART_CR1_UE;
+
+void uart_putc(char c){ while(!(USART2-&gt;ISR &amp; USART_ISR_TXE)); USART2-&gt;TDR = c; }
+int  uart_getc(void){ while(!(USART2-&gt;ISR &amp; USART_ISR_RXNE)); return USART2-&gt;RDR; }
+</code></pre>
+<blockquote>
+<p>Verify PA15’s USART2_RX AF number in <code>_src/datasheet.txt</code> — AF mapping differs per pin (PA15 RX is AF3 on L4).</p>
+</blockquote>
+<h2 id="rx-interrupt"><a class="header" href="#rx-interrupt">RX interrupt</a></h2>
+<p>Set <code>USART2-&gt;CR1 |= USART_CR1_RXNEIE;</code> + <code>NVIC_EnableIRQ(USART2_IRQn)</code>. In <code>USART2_IRQHandler</code>, read <code>RDR</code> (clears RXNE). Clear ORE via <code>USART2-&gt;ICR = USART_ICR_ORECF</code>.</p>
+<h2 id="dma-txrx"><a class="header" href="#dma-txrx">DMA TX/RX</a></h2>
+<p>Set <code>CR3 DMAT/DMAR</code>, point DMA channel at <code>&amp;USART2-&gt;TDR</code>/<code>&amp;USART2-&gt;RDR</code>. USART2_TX/RX have fixed DMA channel/request numbers — see <code>10-dma.md</code> and the DMA request-mux table (<code>DMA_CSELR</code>/<code>DMAMUX</code> on L4) in RM0394.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stm32l432kc--spi"><a class="header" href="#stm32l432kc--spi">STM32L432KC — SPI</a></h1>
+<p>SPI1 = <code>0x4001_3000</code> (APB2). Ref RM0394 §40. CMSIS <code>SPI1-&gt;</code>. Up to PCLK/2.</p>
+<h2 id="registers"><a class="header" href="#registers">Registers</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Reg</th><th>Off</th><th>Key bits</th></tr>
+</thead>
+<tbody>
+<tr><td>CR1</td><td>0x00</td><td>CPHA(0), CPOL(1), MSTR(2), BR[5:3] (÷2…÷256), SPE(6), LSBFIRST(7), SSI(8), SSM(9), RXONLY(10), BIDI</td></tr>
+<tr><td>CR2</td><td>0x04</td><td>DS[11:8] data size (0111=8-bit), SSOE(2), FRXTH(12), TXDMAEN(1), RXDMAEN(0), NSSP</td></tr>
+<tr><td>SR</td><td>0x08</td><td>RXNE(0), TXE(1), BSY(7), OVR(6), FTLVL/FRLVL</td></tr>
+<tr><td>DR</td><td>0x0C</td><td>data (byte access for 8-bit + FRXTH)</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="master-init-8-bit-software-nss"><a class="header" href="#master-init-8-bit-software-nss">Master init (8-bit, software NSS)</a></h2>
+<pre><code class="language-c">RCC-&gt;APB2ENR |= RCC_APB2ENR_SPI1EN;
+// GPIO: SCK/MISO/MOSI = AF5, plus a GPIO CS you drive manually
+SPI1-&gt;CR1 = SPI_CR1_MSTR | (3u&lt;&lt;SPI_CR1_BR_Pos) // f_PCLK/16
+          | SPI_CR1_SSM | SPI_CR1_SSI;          // software slave mgmt, NSS high
+SPI1-&gt;CR2 = (7u&lt;&lt;SPI_CR2_DS_Pos) | SPI_CR2_FRXTH; // 8-bit frames, RXNE at 1 byte
+SPI1-&gt;CR1 |= SPI_CR1_SPE;
+
+uint8_t spi_xfer(uint8_t b){
+    *(volatile uint8_t*)&amp;SPI1-&gt;DR = b;          // 8-bit write (important: byte access)
+    while(!(SPI1-&gt;SR &amp; SPI_SR_RXNE));
+    return *(volatile uint8_t*)&amp;SPI1-&gt;DR;
+}
+</code></pre>
+<p><strong>8-bit gotcha:</strong> write/read <code>DR</code> with an <strong>8-bit</strong> access (<code>*(volatile uint8_t*)</code>), else the FIFO packs two bytes. Set <code>FRXTH</code> so RXNE asserts at 1 byte.</p>
+<h2 id="cpolcpha-modes"><a class="header" href="#cpolcpha-modes">CPOL/CPHA modes</a></h2>
+<ul>
+<li>Mode 0: CPOL=0 CPHA=0 (most common, e.g. many sensors)</li>
+<li>Mode 3: CPOL=1 CPHA=1
+Set BR for the slave’s max clock. Manual CS: pull a GPIO low before the transfer, high after.</li>
+</ul>
+<h2 id="dma"><a class="header" href="#dma">DMA</a></h2>
+<p>Set <code>CR2 TXDMAEN/RXDMAEN</code>, route DMA channels to <code>&amp;SPI1-&gt;DR</code>. For RX-DMA you typically also run TX-DMA (or dummy bytes) to clock the bus.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stm32l432kc--i2c"><a class="header" href="#stm32l432kc--i2c">STM32L432KC — I2C</a></h1>
+<p>I2C1 = <code>0x4000_5400</code> (APB1). Ref RM0394 §39. This is the <strong>V2 I2C</strong> (timing-register based, same family as F7) — no more CCR/TRISE. CMSIS <code>I2C1-&gt;</code>.</p>
+<h2 id="registers-1"><a class="header" href="#registers-1">Registers</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Reg</th><th>Off</th><th>Key bits</th></tr>
+</thead>
+<tbody>
+<tr><td>CR1</td><td>0x00</td><td>PE(0) enable, TXIE/RXIE/TCIE, ANFOFF, DNF, <strong>set PE last</strong></td></tr>
+<tr><td>CR2</td><td>0x04</td><td>SADD[9:0] addr, RD_WRN(10) dir, NBYTES[23:16], START(13), STOP(14), AUTOEND(25), RELOAD(24)</td></tr>
+<tr><td>TIMINGR</td><td>0x10</td><td>PRESC, SCLDEL, SDADEL, SCLH, SCLL — from CubeMX or RM table</td></tr>
+<tr><td>ISR</td><td>0x18</td><td>TXIS(1), RXNE(2), TC(6), STOPF(5), NACKF(4), BUSY(15)</td></tr>
+<tr><td>TXDR/RXDR</td><td>0x28/0x24</td><td>data</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="timing"><a class="header" href="#timing">Timing</a></h2>
+<p><code>TIMINGR</code> is computed, not obvious. For 100 kHz / 400 kHz at a given I2C kernel clock, copy the values from RM0394 “Examples of timing settings” table (grep <code>_src/rm0394-reference.txt</code> for <code>TIMINGR</code> / <code>I2C_TIMINGR</code>), or the ST I2C timing tool. Kernel clock selected in <code>RCC-&gt;CCIPR I2C1SEL</code> (default PCLK1).</p>
+<h2 id="master-write-n-bytes-to-7-bit-addr"><a class="header" href="#master-write-n-bytes-to-7-bit-addr">Master write (N bytes to 7-bit addr)</a></h2>
+<pre><code class="language-c">RCC-&gt;APB1ENR1 |= RCC_APB1ENR1_I2C1EN;
+// SCL/SDA = AF4, open-drain, pull-ups (board or internal)
+I2C1-&gt;TIMINGR = 0x00303D5B; // example for ~100kHz @ some PCLK — VERIFY for your clock
+I2C1-&gt;CR1 = I2C_CR1_PE;
+
+I2C1-&gt;CR2 = (addr7&lt;&lt;1) | (n&lt;&lt;I2C_CR2_NBYTES_Pos) | I2C_CR2_AUTOEND | I2C_CR2_START;
+for(int i=0;i&lt;n;i++){ while(!(I2C1-&gt;ISR &amp; I2C_ISR_TXIS)); I2C1-&gt;TXDR = data[i]; }
+while(!(I2C1-&gt;ISR &amp; I2C_ISR_STOPF));
+I2C1-&gt;ICR = I2C_ICR_STOPCF;
+</code></pre>
+<p>Read: set <code>RD_WRN</code>, read <code>RXDR</code> when <code>RXNE</code>. Repeated-start: don’t set AUTOEND, issue a new CR2 with START after the write phase.</p>
+<blockquote>
+<p>SCL/SDA pins must be <strong>open-drain</strong> (<code>OTYPER=1</code>) with pull-ups. On a flight controller the baro/mag bus is the same idea — see <code>../f745/07-i2c.md</code>.</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stm32l432kc--timers-pwm-time-base-input-capture"><a class="header" href="#stm32l432kc--timers-pwm-time-base-input-capture">STM32L432KC — timers (PWM, time-base, input capture)</a></h1>
+<p>TIM1 (advanced, APB2 <code>0x4001_2C00</code>), TIM2 (32-bit GP, APB1 <code>0x4000_0000</code>), TIM6/7 (basic), TIM15/16 (GP). Ref RM0394 §26–31.</p>
+<h2 id="time-base"><a class="header" href="#time-base">Time base</a></h2>
+<p>f_tick = f_TIMclk / (PSC+1); update period = (ARR+1) ticks.</p>
+<blockquote>
+<p><strong>APB timer-clock doubling:</strong> if an APBx prescaler ≠ /1, the timer clock = 2×PCLKx. With all prescalers /1 at 80 MHz, timer clock = 80 MHz.</p>
+</blockquote>
+<pre><code class="language-c">RCC-&gt;APB1ENR1 |= RCC_APB1ENR1_TIM2EN;
+TIM2-&gt;PSC = 80-1;        // 80 MHz/80 = 1 MHz tick (1 µs)
+TIM2-&gt;ARR = 1000-1;      // 1 kHz update (1 ms)
+TIM2-&gt;DIER = TIM_DIER_UIE;          // update IRQ
+TIM2-&gt;CR1 = TIM_CR1_CEN;
+// void TIM2_IRQHandler(void){ if(TIM2-&gt;SR &amp; TIM_SR_UIF){ TIM2-&gt;SR=~TIM_SR_UIF; ... } }
+</code></pre>
+<h2 id="pwm-output"><a class="header" href="#pwm-output">PWM output</a></h2>
+<pre><code class="language-c">TIM2-&gt;PSC = 80-1;  TIM2-&gt;ARR = 1000-1;     // 1 kHz PWM
+TIM2-&gt;CCR1 = 250;                           // 25% duty
+TIM2-&gt;CCMR1 = (6u&lt;&lt;TIM_CCMR1_OC1M_Pos) | TIM_CCMR1_OC1PE; // PWM mode 1 + preload
+TIM2-&gt;CCER  = TIM_CCER_CC1E;                // enable CH1 output
+TIM2-&gt;CR1  |= TIM_CR1_ARPE;
+TIM2-&gt;EGR   = TIM_EGR_UG;                    // load shadow regs
+TIM2-&gt;CR1  |= TIM_CR1_CEN;
+// route the channel pin: MODER=AF, AFRx = TIMx AF (often AF1/AF2 — check datasheet)
+</code></pre>
+<p><strong>Advanced timers (TIM1):</strong> also need <code>TIM1-&gt;BDTR |= TIM_BDTR_MOE;</code> (main output enable) or no output appears.</p>
+<h2 id="input-capture-measure-pulsefrequency"><a class="header" href="#input-capture-measure-pulsefrequency">Input capture (measure pulse/frequency)</a></h2>
+<p>Configure <code>CCMR1</code> CCxS = input, map TIx; set edge in <code>CCER</code> (CCxP/CCxNP); enable <code>CCxE</code>; read <code>CCRx</code> on capture (<code>CCxIF</code> in SR). For PWM-input mode use two channels (one rising, one falling) on the same TI.</p>
+<p>This is the same machinery used for <strong>DShot/PWM motor output</strong> and <strong>RC input capture</strong> on the F745 FC — see <code>../f745/08-timers.md</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stm32l432kc--adc"><a class="header" href="#stm32l432kc--adc">STM32L432KC — ADC</a></h1>
+<p>ADC1 = <code>0x5004_0000</code> (AHB2). 12-bit SAR. Ref RM0394 §16. CMSIS <code>ADC1-&gt;</code>, common regs <code>ADC1_COMMON</code>/<code>ADC123_COMMON</code>.</p>
+<h2 id="bring-up-sequence-l4-adc-needs-explicit-exit-from-deep-power-down--calibration"><a class="header" href="#bring-up-sequence-l4-adc-needs-explicit-exit-from-deep-power-down--calibration">Bring-up sequence (L4 ADC needs explicit exit from deep-power-down + calibration)</a></h2>
+<pre><code class="language-c">RCC-&gt;AHB2ENR |= RCC_AHB2ENR_ADCEN;
+// pick ADC clock: RCC-&gt;CCIPR ADCSEL = SYSCLK or PLLSAI1; or common CKMODE
+ADC1-&gt;CR &amp;= ~ADC_CR_DEEPPWD;        // exit deep power-down
+ADC1-&gt;CR |= ADC_CR_ADVREGEN;        // enable internal regulator
+// wait ~20 µs for regulator startup
+ADC1-&gt;CR |= ADC_CR_ADCAL;           // calibrate (single-ended)
+while(ADC1-&gt;CR &amp; ADC_CR_ADCAL);
+ADC1-&gt;ISR |= ADC_ISR_ADRDY;
+ADC1-&gt;CR  |= ADC_CR_ADEN;           // enable
+while(!(ADC1-&gt;ISR &amp; ADC_ISR_ADRDY));
+</code></pre>
+<h2 id="single-conversion"><a class="header" href="#single-conversion">Single conversion</a></h2>
+<pre><code class="language-c">ADC1-&gt;SMPR1/2 = ...;                // sampling time per channel
+ADC1-&gt;SQR1 = (channel&lt;&lt;6);          // L=1 conversion, SQ1=channel
+ADC1-&gt;CR |= ADC_CR_ADSTART;
+while(!(ADC1-&gt;ISR &amp; ADC_ISR_EOC));
+uint16_t v = ADC1-&gt;DR;
+</code></pre>
+<h2 id="gpio-for-analog"><a class="header" href="#gpio-for-analog">GPIO for analog</a></h2>
+<p>Set the pin <code>MODER = 11</code> (analog) and connect to analog switch (<code>ADC1-&gt;...</code> / GPIO ASCR on L4: <code>GPIOx-&gt;ASCR |= (1&lt;&lt;pin)</code> to connect analog switch).</p>
+<h2 id="continuous--dma-for-vbatcurrent-style-sampling"><a class="header" href="#continuous--dma-for-vbatcurrent-style-sampling">Continuous + DMA (for vbat/current-style sampling)</a></h2>
+<p>Set <code>CFGR CONT</code> (continuous) + <code>CFGR DMAEN</code>/<code>DMACFG</code> (circular). Same pattern used on the F745 FC for battery/current monitoring — see <code>../f745/09-adc.md</code>. VREFINT/temp channels available via <code>ADCx_COMMON CCR</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stm32l432kc--dma"><a class="header" href="#stm32l432kc--dma">STM32L432KC — DMA</a></h1>
+<p>DMA1 = <code>0x4002_0000</code>, DMA2 = <code>0x4002_0400</code> (AHB1). 7 channels each. Ref RM0394 §11. CMSIS <code>DMA1-&gt;</code>, <code>DMA1_Channel1-&gt;</code>.</p>
+<blockquote>
+<p>L4 uses the <strong>channel + request-mux (CSELR)</strong> model (not the F4/F7 stream+channel model). Each DMA channel has registers; the peripheral request is selected via <code>DMA1_CSELR-&gt;CSELR</code>.</p>
+</blockquote>
+<h2 id="per-channel-registers-dma1_channelx"><a class="header" href="#per-channel-registers-dma1_channelx">Per-channel registers (<code>DMA1_Channelx</code>)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Reg</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>CCR</td><td>EN(0), TCIE(1), HTIE(2), TEIE(3), DIR(4) (0=periph→mem read), CIRC(5), PINC(6), MINC(7), PSIZE[9:8], MSIZE[11:10], PL[13:12] priority, MEM2MEM(14)</td></tr>
+<tr><td>CNDTR</td><td>number of items</td></tr>
+<tr><td>CPAR</td><td>peripheral address</td></tr>
+<tr><td>CMAR</td><td>memory address</td></tr>
+</tbody>
+</table>
+</div>
+<p>Status in <code>DMA1-&gt;ISR</code>, clear via <code>DMA1-&gt;IFCR</code> (TCIF/HTIF/TEIF/GIF per channel).</p>
+<h2 id="setup-peripheral--memory-eg-usart2-rx"><a class="header" href="#setup-peripheral--memory-eg-usart2-rx">Setup (peripheral → memory, e.g. USART2 RX)</a></h2>
+<pre><code class="language-c">RCC-&gt;AHB1ENR |= RCC_AHB1ENR_DMA1EN;
+// select request: DMA1_CSELR-&gt;CSELR field for that channel = USART2_RX request number
+DMA1_Channel6-&gt;CPAR  = (uint32_t)&amp;USART2-&gt;RDR;
+DMA1_Channel6-&gt;CMAR  = (uint32_t)rxbuf;
+DMA1_Channel6-&gt;CNDTR = sizeof(rxbuf);
+DMA1_Channel6-&gt;CCR = DMA_CCR_MINC | DMA_CCR_CIRC | DMA_CCR_TCIE | DMA_CCR_EN;
+USART2-&gt;CR3 |= USART_CR3_DMAR;
+</code></pre>
+<p>The <strong>channel↔peripheral request</strong> mapping (which channel can serve USART2_RX, and the CSELR value) is in RM0394 “DMA request mapping” table. Grep <code>_src/rm0394-reference.txt</code> for <code>DMA request</code> / <code>CSELR</code>.</p>
+<blockquote>
+<p>Contrast with F745 (<code>../f745/10-dma.md</code>) which uses DMA1/2 <strong>streams</strong> (8 each) with a channel-select field, and the board hwdef already lists the exact stream/channel per pin.</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stm32l432kc--one-page-cheatsheet"><a class="header" href="#stm32l432kc--one-page-cheatsheet">STM32L432KC — one-page cheatsheet</a></h1>
+<p><strong>Core:</strong> Cortex-M4F @ ≤80 MHz · 256 KB flash @ <code>0x08000000</code> · 64 KB SRAM @ <code>0x20000000</code>. No HSE on Nucleo.
+<strong>Reset clock:</strong> MSI 4 MHz, flash 0 WS, peripheral clocks OFF.
+<strong>Board:</strong> LED LD3=PB3 · VCP=USART2 PA2(TX)/PA15(RX) · SWD PA13/PA14.</p>
+<h2 id="bases"><a class="header" href="#bases">Bases</a></h2>
+<pre><code>RCC   0x40021000   GPIOA 0x48000000 (+0x400/port)   DMA1 0x40020000
+FLASH 0x40022000   ADC1  0x50040000                 DMA2 0x40020400
+PWR   0x40007000   USART2 0x40004400  USART1 0x40013800
+SPI1  0x40013000   I2C1  0x40005400   TIM2 0x40000000  TIM1 0x40012C00
+</code></pre>
+<h2 id="clock-enable-bus-map"><a class="header" href="#clock-enable-bus-map">Clock-enable bus map</a></h2>
+<ul>
+<li>AHB2: GPIOx, ADC  → <code>RCC-&gt;AHB2ENR</code></li>
+<li>AHB1: DMA1/2      → <code>RCC-&gt;AHB1ENR</code></li>
+<li>APB1: USART2, I2C1, TIM2, PWR → <code>RCC-&gt;APB1ENR1</code></li>
+<li>APB2: USART1, SPI1, TIM1, SYSCFG → <code>RCC-&gt;APB2ENR</code></li>
+</ul>
+<h2 id="80-mhz-recipe-hsi16"><a class="header" href="#80-mhz-recipe-hsi16">80 MHz recipe (HSI16)</a></h2>
+<p><code>FLASH-&gt;ACR=4WS+caches</code> → HSION → <code>PLLCFGR: src=HSI16,M=1,N=10,R=2,PLLREN</code> → PLLON → <code>CFGR SW=PLL</code>. (see <code>02-rcc-clocks.md</code>)</p>
+<h2 id="per-pin-checklist-af-peripheral"><a class="header" href="#per-pin-checklist-af-peripheral">Per-pin checklist (AF peripheral)</a></h2>
+<ol>
+<li><code>RCC-&gt;AHB2ENR</code> GPIO clock 2. <code>MODER</code>=AF(10) 3. <code>AFR[]</code>=AF# (datasheet table) 4. OTYPER/OSPEEDR/PUPDR 5. enable peripheral clock 6. configure peripheral.</li>
+</ol>
+<h2 id="common-af-numbers-verify-in-datasheet"><a class="header" href="#common-af-numbers-verify-in-datasheet">Common AF numbers (verify in datasheet)</a></h2>
+<p>USART1/2 = AF7 (PA15 RX = AF3) · SPI1 = AF5 · I2C1 = AF4 · TIM1/TIM2 = AF1.</p>
+<h2 id="grep-recipes"><a class="header" href="#grep-recipes">Grep recipes</a></h2>
+<pre><code>grep "define SPI1_BASE" _src/stm32l432xx.h
+grep -A40 "} TIM_TypeDef"  _src/stm32l432xx.h
+grep -niE "PA9|PA10" _src/datasheet.txt | grep -i USART   # AF lookup
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="flywoo-goku-gn-745-45a-aio-v3--board-resource-map"><a class="header" href="#flywoo-goku-gn-745-45a-aio-v3--board-resource-map">Flywoo GOKU GN 745 45A AIO V3 — board resource map</a></h1>
+<p><strong>MCU:</strong> STM32F745 — Cortex-<strong>M7</strong> @ 216 MHz, 1 MB flash, 320 KB RAM, FPU (double-precision), L1 I-cache + D-cache.
+<strong>Board:</strong> Flywoo GOKU GN745 45A AIO 32bit V3 (AIO = FC + 45A 4-in-1 AM32 ESC). Set up for DJI O4 / O4 Pro (digital video over UART, MSP DisplayPort — the on-board MAX7456 analog OSD is unused with O4).
+<strong>HSE crystal: 8 MHz</strong> (hwdef <code>OSCILLATOR_HZ 8000000</code>). Flash 1024 KB; bootloader/BF reserves first sectors.</p>
+<blockquote>
+<p>Pinout is the canonical Betaflight/ArduPilot resource map. Sources: <code>_src/betaflight-flywoof745aio.config</code>, <code>_src/hwdef-flywoo-f745.txt</code>. <strong>Verify against the paper leaflet for solder-pad labels.</strong></p>
+</blockquote>
+<h2 id="sensors--peripherals-on-board"><a class="header" href="#sensors--peripherals-on-board">Sensors / peripherals on board</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Function</th><th>Bus / pins</th><th>Chip / detail</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Gyro + Accel</strong></td><td><strong>SPI4</strong> SCK=PE2, MISO=PE5, MOSI=PE6, <strong>CS=PE4</strong>, <strong>EXTI(int)=PE1</strong></td><td>MPU6000 (early V3) <strong>or ICM-42688-P</strong> (later batches). Detect by WHO_AM_I. Align CW270.</td></tr>
+<tr><td><strong>Barometer</strong></td><td><strong>I2C1</strong> SCL=PB6, SDA=PB7</td><td>BMP280 or DPS310 (probe both addrs)</td></tr>
+<tr><td><strong>Mag/compass</strong> (ext)</td><td>I2C1 (same bus)</td><td>optional</td></tr>
+<tr><td><strong>Blackbox flash</strong></td><td><strong>SPI1</strong> SCK=PA5, MISO=PA6, MOSI=PA7, <strong>CS=PA4</strong></td><td>W25Q128 (16 MB) dataflash</td></tr>
+<tr><td><strong>OSD (analog)</strong></td><td><strong>SPI2</strong> SCK=PB13, MISO=PB14, MOSI=PB15, <strong>CS=PB12</strong></td><td>MAX7456 — unused with DJI O4</td></tr>
+<tr><td><strong>DJI O4 air unit</strong></td><td>a UART (commonly UART1 or UART2)</td><td>MSP DisplayPort + telemetry, 5V/9V pad</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="motors-4-in-1-esc--primary-outputs"><a class="header" href="#motors-4-in-1-esc--primary-outputs">Motors (4-in-1 ESC) — primary outputs</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Motor</th><th>Pin</th><th>Timer/ch</th><th>DMA</th></tr>
+</thead>
+<tbody>
+<tr><td>M1</td><td>PB0</td><td>TIM3_CH3 (AF2)</td><td>DMA1 Stream7 Ch5</td></tr>
+<tr><td>M2</td><td>PB1</td><td>TIM3_CH4 (AF2)</td><td>DMA1 Stream2 Ch5</td></tr>
+<tr><td>M3</td><td>PE9</td><td>TIM1_CH1 (AF1)</td><td>DMA2 Stream3 Ch6</td></tr>
+<tr><td>M4</td><td>PE11</td><td>TIM1_CH2 (AF1)</td><td>DMA2 Stream2 Ch6</td></tr>
+<tr><td>(Extra motor pads M5–M8: PC9 TIM8_CH4, PA3 TIM5_CH4, PB4 TIM3_CH1, PB5 TIM3_CH2.)</td><td></td><td></td><td></td></tr>
+<tr><td>Use these timer channels + DMA for <strong>DShot</strong> (or PWM). See <code>08-timers.md</code> + <code>10-dma.md</code>.</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="uarts-7-total"><a class="header" href="#uarts-7-total">UARTs (7 total)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>UART</th><th>TX</th><th>RX</th><th>DMA capability</th></tr>
+</thead>
+<tbody>
+<tr><td>USART1</td><td>PA9</td><td>PA10</td><td>TX DMA</td></tr>
+<tr><td>USART2</td><td>PD5</td><td>PD6</td><td>TX DMA</td></tr>
+<tr><td>USART3</td><td>PB10</td><td>PB11</td><td><strong>RX+TX DMA</strong> (full)</td></tr>
+<tr><td>UART4</td><td>PA0</td><td>PA1</td><td>TX DMA</td></tr>
+<tr><td>UART5</td><td>PC12</td><td>PD2</td><td>no DMA</td></tr>
+<tr><td>USART6</td><td>PC6</td><td>PC7</td><td>TX DMA</td></tr>
+<tr><td>UART7</td><td>PE8</td><td>PE7</td><td>no DMA</td></tr>
+<tr><td>PPM/RX input: PE13 (TIM1_CH3).</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="adc-adc1-dma2-stream4-ch0"><a class="header" href="#adc-adc1-dma2-stream4-ch0">ADC (ADC1, DMA2 Stream4 Ch0)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Signal</th><th>Pin</th><th>Channel</th></tr>
+</thead>
+<tbody>
+<tr><td>VBAT</td><td>PC3</td><td>ADC1_IN13</td></tr>
+<tr><td>Current</td><td>PC2</td><td>ADC1_IN12</td></tr>
+<tr><td>RSSI</td><td>PC5</td><td>ADC1_IN15</td></tr>
+<tr><td>(BF <code>ibata_scale=175</code>. Verify channel numbers in <code>_src/datasheet-f745</code>… or CMSIS/AF table.)</td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="misc"><a class="header" href="#misc">Misc</a></h2>
+<ul>
+<li>Beeper PD15 (active, <code>beeper_inversion ON</code>), LED strip PD12 (TIM4_CH1, DMA1 Stream0 Ch2), LED PA2.</li>
+<li>PINIO1 PC0, USB detect PA8, USB DP/DM PA12/PA11.</li>
+<li>SWD pads PA13/PA14 → flash via external ST-Link + OpenOCD <code>target/stm32f7x.cfg</code> (no DFU by default). See <code>../toolchain.md</code>.</li>
+</ul>
+<h2 id="gyro-note"><a class="header" href="#gyro-note">Gyro note</a></h2>
+<p>If WHO_AM_I (reg 0x75 MPU / 0x75 ICM) ≠ MPU6000’s 0x68, it’s ICM-42688-P (WHO_AM_I 0x47, reg 0x75). The two need different init + SPI max clock (MPU6000: 1 MHz config / 20 MHz data; ICM42688: up to ~24 MHz). See <code>06-spi.md</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stm32f745--memory--peripheral-map"><a class="header" href="#stm32f745--memory--peripheral-map">STM32F745 — memory &amp; peripheral map</a></h1>
+<p>Cortex-M7. Bases verified against <code>_src/stm32f745xx.h</code> (CMSIS, authoritative).</p>
+<h2 id="system-memory-note-the-tcm--cache-architecture"><a class="header" href="#system-memory-note-the-tcm--cache-architecture">System memory (note the TCM + cache architecture)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Region</th><th>Base</th><th>Size</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td>ITCM flash (alias)</td><td><code>0x0020_0000</code></td><td>1 MB</td><td>flash seen by CPU over ITCM bus (0-wait code)</td></tr>
+<tr><td>Flash (AXI)</td><td><code>0x0800_0000</code></td><td>1 MB</td><td>normal flash address (use this for vectors/linker)</td></tr>
+<tr><td>ITCM RAM</td><td><code>0x0000_0000</code></td><td>16 KB</td><td>tightly-coupled, fast, <strong>not DMA-accessible</strong></td></tr>
+<tr><td>DTCM RAM</td><td><code>0x2000_0000</code></td><td>64 KB</td><td>tightly-coupled data, fast, <strong>not reachable by DMA</strong></td></tr>
+<tr><td>SRAM1</td><td><code>0x2001_0000</code></td><td>240 KB</td><td>main RAM, DMA-capable</td></tr>
+<tr><td>SRAM2</td><td><code>0x2004_C000</code></td><td>16 KB</td><td>DMA-capable</td></tr>
+<tr><td>System bootloader ROM</td><td><code>0x0010_0000</code></td><td>—</td><td>DFU/USART boot</td></tr>
+<tr><td>Peripherals</td><td><code>0x4000_0000</code></td><td>—</td><td></td></tr>
+<tr><td>Cortex-M7 PPB (NVIC/SCB/cache ctrl)</td><td><code>0xE000_0000</code></td><td>—</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>DMA + TCM trap:</strong> DMA controllers cannot access ITCM/DTCM. DMA buffers must live in SRAM1/SRAM2. Put the stack/fast data in DTCM, DMA buffers in SRAM1.
+<strong>Cache + DMA trap:</strong> D-cache is on → after CPU writes a TX buffer call <code>SCB_CleanDCache_by_Addr</code>; before reading an RX buffer DMA filled, call <code>SCB_InvalidateDCache_by_Addr</code>. Or mark the region non-cacheable via MPU.</p>
+</blockquote>
+<h2 id="bus-bases"><a class="header" href="#bus-bases">Bus bases</a></h2>
+<pre><code>PERIPH_BASE      = 0x40000000
+APB1PERIPH_BASE  = 0x40000000
+APB2PERIPH_BASE  = 0x40010000
+AHB1PERIPH_BASE  = 0x40020000   (GPIO, RCC, DMA, FLASH here)
+AHB2PERIPH_BASE  = 0x50000000
+</code></pre>
+<h2 id="most-used-peripheral-bases"><a class="header" href="#most-used-peripheral-bases">Most-used peripheral bases</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Peripheral</th><th>Base</th><th>Bus</th></tr>
+</thead>
+<tbody>
+<tr><td>TIM3</td><td><code>0x4000_0400</code></td><td>APB1</td></tr>
+<tr><td>TIM5</td><td><code>0x4000_0C00</code></td><td>APB1</td></tr>
+<tr><td>USART2/3</td><td><code>0x4000_4400</code> / <code>0x4000_4800</code></td><td>APB1</td></tr>
+<tr><td>UART4/5</td><td><code>0x4000_4C00</code> / <code>0x4000_5000</code></td><td>APB1</td></tr>
+<tr><td>I2C1</td><td><code>0x4000_5400</code></td><td>APB1</td></tr>
+<tr><td>PWR</td><td><code>0x4000_7000</code></td><td>APB1</td></tr>
+<tr><td>TIM1</td><td><code>0x4001_0000</code></td><td>APB2</td></tr>
+<tr><td>USART1</td><td><code>0x4001_1000</code></td><td>APB2</td></tr>
+<tr><td>USART6</td><td><code>0x4001_1400</code></td><td>APB2</td></tr>
+<tr><td>ADC1</td><td><code>0x4001_2000</code></td><td>APB2</td></tr>
+<tr><td>SPI1</td><td><code>0x4001_3000</code></td><td>APB2</td></tr>
+<tr><td>SPI4</td><td><code>0x4001_3400</code></td><td>APB2 (gyro!)</td></tr>
+<tr><td>SYSCFG</td><td><code>0x4001_3800</code></td><td>APB2</td></tr>
+<tr><td>TIM8</td><td><code>0x4001_0400</code></td><td>APB2</td></tr>
+<tr><td>GPIOA…K</td><td><code>0x4002_0000</code> + <code>0x400</code>×port</td><td>AHB1</td></tr>
+<tr><td>RCC</td><td><code>0x4002_3800</code></td><td>AHB1</td></tr>
+<tr><td>FLASH (regs)</td><td><code>0x4002_3C00</code></td><td>AHB1</td></tr>
+<tr><td>DMA1 / DMA2</td><td><code>0x4002_6000</code> / <code>0x4002_6400</code></td><td>AHB1</td></tr>
+</tbody>
+</table>
+</div>
+<p>GPIO stride <code>0x400</code>: GPIOA <code>0x4002_0000</code>, GPIOB <code>0x4002_0400</code>, GPIOE <code>0x4002_1000</code>.</p>
+<h2 id="grep-recipes-1"><a class="header" href="#grep-recipes-1">Grep recipes</a></h2>
+<pre><code>grep "define SPI4_BASE" _src/stm32f745xx.h
+grep -A45 "} DMA_Stream_TypeDef" _src/stm32f745xx.h
+grep "SPI4_IRQn\|DMA2_Stream4_IRQn" _src/stm32f745xx.h
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stm32f745--rcc--clocks--216-mhz"><a class="header" href="#stm32f745--rcc--clocks--216-mhz">STM32F745 — RCC / clocks → 216 MHz</a></h1>
+<p>RCC base <code>0x4002_3800</code>. Board HSE = <strong>8 MHz</strong> crystal. Ref: RM0385 §5 (not downloaded — values below verified vs <code>_src/stm32f745xx.h</code> macros + known F7 procedure).</p>
+<h2 id="reset-state-1"><a class="header" href="#reset-state-1">Reset state</a></h2>
+<p>SYSCLK = HSI 16 MHz, flash 0 WS, PLL off, peripheral clocks gated.</p>
+<h2 id="clock-tree-to-216-mhz-hse-8-mhz"><a class="header" href="#clock-tree-to-216-mhz-hse-8-mhz">Clock tree to 216 MHz (HSE 8 MHz)</a></h2>
+<p>PLL: f_VCO = HSE/<strong>M</strong> × <strong>N</strong>;  SYSCLK = f_VCO/<strong>P</strong>;  USB/SDMMC clk = f_VCO/<strong>Q</strong>.</p>
+<ul>
+<li>M=4 → 2 MHz PLL input (keep 1–2 MHz)</li>
+<li>N=216 → VCO = 432 MHz</li>
+<li>P=2 → <strong>SYSCLK = 216 MHz</strong></li>
+<li>Q=9 → 48 MHz (USB FS) ✓</li>
+</ul>
+<p>Bus limits: AHB ≤216, <strong>APB1 ≤54</strong>, <strong>APB2 ≤108</strong>. So HPRE=/1 (216), PPRE1=/4 (54), PPRE2=/2 (108).</p>
+<blockquote>
+<p>APB timer clocks are <strong>doubled</strong> when the APB prescaler ≠ /1: TIM on APB1 run at 108 MHz, TIM on APB2 at 216 MHz.</p>
+</blockquote>
+<h2 id="mandatory-over-drive--flash-latency-you-cannot-reach-216-without-over-drive"><a class="header" href="#mandatory-over-drive--flash-latency-you-cannot-reach-216-without-over-drive">Mandatory: over-drive + flash latency (you cannot reach 216 without over-drive)</a></h2>
+<p><strong>Order (speeding up):</strong> set VOS scale1 → enable over-drive → set flash WS → start PLL → switch.</p>
+<pre><code class="language-c">RCC-&gt;APB1ENR |= RCC_APB1ENR_PWREN;
+PWR-&gt;CR1 |= PWR_CR1_VOS;                 // VOS = 0b11 = scale 1 (max perf)
+RCC-&gt;CR |= RCC_CR_HSEON;  while(!(RCC-&gt;CR &amp; RCC_CR_HSERDY));
+// over-drive
+PWR-&gt;CR1 |= PWR_CR1_ODEN;   while(!(PWR-&gt;CSR1 &amp; PWR_CSR1_ODRDY));
+PWR-&gt;CR1 |= PWR_CR1_ODSWEN; while(!(PWR-&gt;CSR1 &amp; PWR_CSR1_ODSWRDY));
+// flash: 216 MHz @ 3.3V =&gt; 7 wait states, enable ART (prefetch+cache)
+FLASH-&gt;ACR = FLASH_ACR_LATENCY_7WS | FLASH_ACR_PRFTEN | FLASH_ACR_ARTEN;
+// PLL: src=HSE, M=4, N=216, P=/2 (PLLP field 00), Q=9
+RCC-&gt;PLLCFGR = RCC_PLLCFGR_PLLSRC_HSE
+             | (4u   &lt;&lt; RCC_PLLCFGR_PLLM_Pos)
+             | (216u &lt;&lt; RCC_PLLCFGR_PLLN_Pos)
+             | (0u   &lt;&lt; RCC_PLLCFGR_PLLP_Pos)   // 00 =&gt; /2
+             | (9u   &lt;&lt; RCC_PLLCFGR_PLLQ_Pos);
+RCC-&gt;CR |= RCC_CR_PLLON;  while(!(RCC-&gt;CR &amp; RCC_CR_PLLRDY));
+// prescalers then switch
+RCC-&gt;CFGR = (RCC-&gt;CFGR &amp; ~(RCC_CFGR_HPRE|RCC_CFGR_PPRE1|RCC_CFGR_PPRE2))
+          | RCC_CFGR_HPRE_DIV1 | RCC_CFGR_PPRE1_DIV4 | RCC_CFGR_PPRE2_DIV2;
+RCC-&gt;CFGR = (RCC-&gt;CFGR &amp; ~RCC_CFGR_SW) | RCC_CFGR_SW_PLL;
+while((RCC-&gt;CFGR &amp; RCC_CFGR_SWS) != RCC_CFGR_SWS_PLL);
+// SystemCoreClock = 216000000
+</code></pre>
+<blockquote>
+<p>Cortex-M7 caches: enable after clocks with <code>SCB_EnableICache(); SCB_EnableDCache();</code> (core_cm7.h). Remember the DMA/cache coherency rules in <code>01-memory-map.md</code>.</p>
+</blockquote>
+<h2 id="peripheral-clock-enables-f7-bus-layout"><a class="header" href="#peripheral-clock-enables-f7-bus-layout">Peripheral clock enables (F7 bus layout)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Peripheral</th><th>Enable</th></tr>
+</thead>
+<tbody>
+<tr><td>GPIOA…K</td><td>`RCC-&gt;AHB1ENR</td></tr>
+<tr><td>DMA1/2</td><td>`RCC-&gt;AHB1ENR</td></tr>
+<tr><td>TIM3 (motors M1/M2)</td><td>`RCC-&gt;APB1ENR</td></tr>
+<tr><td>TIM1 (motors M3/M4)</td><td>`RCC-&gt;APB2ENR</td></tr>
+<tr><td>SPI4 (gyro)</td><td>`RCC-&gt;APB2ENR</td></tr>
+<tr><td>SPI1 (flash)</td><td>`RCC-&gt;APB2ENR</td></tr>
+<tr><td>USART1</td><td>`RCC-&gt;APB2ENR</td></tr>
+<tr><td>USART2/3, UART4/5</td><td>`RCC-&gt;APB1ENR</td></tr>
+<tr><td>USART6</td><td>`RCC-&gt;APB2ENR</td></tr>
+<tr><td>I2C1 (baro)</td><td>`RCC-&gt;APB1ENR</td></tr>
+<tr><td>ADC1</td><td>`RCC-&gt;APB2ENR</td></tr>
+<tr><td>PWR</td><td>`RCC-&gt;APB1ENR</td></tr>
+<tr><td>SYSCFG</td><td>`RCC-&gt;APB2ENR</td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p>F7 has a single <code>APB1ENR</code>/<code>APB2ENR</code> (not the L4 split). Grep <code>_src/stm32f745xx.h</code> for exact <code>RCC_APB*ENR_*</code> names.</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stm32f745--gpio"><a class="header" href="#stm32f745--gpio">STM32F745 — GPIO</a></h1>
+<p>GPIO on AHB1, base <code>0x4002_0000</code>, stride <code>0x400</code>. <strong>Register model is identical to the L4</strong> — see <code>../l432kc/03-gpio.md</code> for the full MODER/OTYPER/OSPEEDR/PUPDR/BSRR/AFR explanation. Differences below.</p>
+<h2 id="differences-from-l432"><a class="header" href="#differences-from-l432">Differences from L432</a></h2>
+<ul>
+<li>Clock enable is on <strong>AHB1</strong>: <code>RCC-&gt;AHB1ENR |= RCC_AHB1ENR_GPIOEEN;</code> (e.g. gyro port E).</li>
+<li>Ports A…K available (board uses A,B,C,D,E).</li>
+<li>Same <code>BSRR</code> atomic set/reset, same <code>AFR[0]/AFR[1]</code> (AF0–15).</li>
+</ul>
+<h2 id="board-af-numbers-from-hwdefbf-already-resolved"><a class="header" href="#board-af-numbers-from-hwdefbf-already-resolved">Board AF numbers (from hwdef/BF, already resolved)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Pin</th><th>Function</th><th>AF</th></tr>
+</thead>
+<tbody>
+<tr><td>PE2/5/6</td><td>SPI4 SCK/MISO/MOSI</td><td>AF5</td></tr>
+<tr><td>PA5/6/7</td><td>SPI1 SCK/MISO/MOSI</td><td>AF5</td></tr>
+<tr><td>PB13/14/15</td><td>SPI2 SCK/MISO/MOSI</td><td>AF5</td></tr>
+<tr><td>PB6/PB7</td><td>I2C1 SCL/SDA</td><td>AF4 (open-drain!)</td></tr>
+<tr><td>PA9/PA10</td><td>USART1 TX/RX</td><td>AF7</td></tr>
+<tr><td>PB10/PB11</td><td>USART3 TX/RX</td><td>AF7</td></tr>
+<tr><td>PB0/PB1</td><td>TIM3_CH3/CH4 (motors)</td><td>AF2</td></tr>
+<tr><td>PE9/PE11</td><td>TIM1_CH1/CH2 (motors)</td><td>AF1</td></tr>
+<tr><td>PD12</td><td>TIM4_CH1 (LED strip)</td><td>AF2</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="quick-template-gyro-spi4-pins-port-e"><a class="header" href="#quick-template-gyro-spi4-pins-port-e">Quick template (gyro SPI4 pins, port E)</a></h2>
+<pre><code class="language-c">RCC-&gt;AHB1ENR |= RCC_AHB1ENR_GPIOEEN;
+// PE2,PE5,PE6 = AF5 (SPI4), PE4 = output (CS), PE1 = input (EXTI)
+for (int p : {2,5,6}) { GPIOE-&gt;MODER = (GPIOE-&gt;MODER &amp; ~(3u&lt;&lt;(p*2))) | (2u&lt;&lt;(p*2)); }
+GPIOE-&gt;AFR[0] = (GPIOE-&gt;AFR[0] &amp; ~((0xFu&lt;&lt;(2*4))|(0xFu&lt;&lt;(5*4))|(0xFu&lt;&lt;(6*4))))
+              | (5u&lt;&lt;(2*4))|(5u&lt;&lt;(5*4))|(5u&lt;&lt;(6*4));
+GPIOE-&gt;OSPEEDR |= (3u&lt;&lt;(2*2))|(3u&lt;&lt;(5*2))|(3u&lt;&lt;(6*2));     // very high speed
+GPIOE-&gt;MODER  = (GPIOE-&gt;MODER &amp; ~(3u&lt;&lt;(4*2))) | (1u&lt;&lt;(4*2)); // PE4 CS output
+GPIOE-&gt;BSRR = (1u&lt;&lt;4);                                       // CS idle high
+</code></pre>
+<blockquote>
+<p>I2C pins (PB6/PB7) must be <strong>open-drain</strong> (<code>OTYPER |= bits</code>) with pull-ups.</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stm32f745--nvic-systick-exti-caches-cortex-m7"><a class="header" href="#stm32f745--nvic-systick-exti-caches-cortex-m7">STM32F745 — NVIC, SysTick, EXTI, caches (Cortex-M7)</a></h1>
+<p>Core peripherals at PPB <code>0xE000_0000</code>, CMSIS <code>core_cm7.h</code>. Same NVIC/SysTick/EXTI API as the M4 — see <code>../l432kc/04-nvic-systick.md</code>. M7-specific notes below.</p>
+<h2 id="irq-numbers-from-_srcstm32f745xxh-irqn_type-enum"><a class="header" href="#irq-numbers-from-_srcstm32f745xxh-irqn_type-enum">IRQ numbers (from <code>_src/stm32f745xx.h</code> IRQn_Type enum)</a></h2>
+<p>Examples relevant to this board:</p>
+<pre><code>EXTI1_IRQn = 7        (gyro int on PE1 -&gt; EXTI line 1)
+ADC_IRQn   = 18
+TIM1_CC_IRQn = 27     (motor PWM/DShot compare)
+USART1_IRQn = 37
+DMA2_Stream4_IRQn = 60 (ADC DMA)
+SPI4_IRQn  = 84       (gyro)
+</code></pre>
+<p>Grep the enum for any other: <code>grep "_IRQn" _src/stm32f745xx.h</code>.</p>
+<h2 id="systick-at-216-mhz"><a class="header" href="#systick-at-216-mhz">SysTick at 216 MHz</a></h2>
+<p>1 ms = 216000 ticks.</p>
+<pre><code class="language-c">SysTick-&gt;LOAD = 216000u - 1u;
+SysTick-&gt;VAL  = 0;
+SysTick-&gt;CTRL = SysTick_CTRL_CLKSOURCE_Msk | SysTick_CTRL_TICKINT_Msk | SysTick_CTRL_ENABLE_Msk;
+</code></pre>
+<p>For µs timing on an FC, prefer a free-running 32-bit timer (TIM2/TIM5) at 1 MHz, or <code>DWT-&gt;CYCCNT</code> (216 ticks/µs).</p>
+<h2 id="l1-caches-the-m7-thing-the-m4-doesnt-have"><a class="header" href="#l1-caches-the-m7-thing-the-m4-doesnt-have">L1 caches (the M7 thing the M4 doesn’t have)</a></h2>
+<ul>
+<li>Enable after clock setup: <code>SCB_EnableICache();  SCB_EnableDCache();</code></li>
+<li><strong>DMA coherency is on you</strong> when D-cache is enabled:
+<ul>
+<li>TX (CPU wrote, DMA reads): <code>SCB_CleanDCache_by_Addr((uint32_t*)buf, len);</code> before starting DMA.</li>
+<li>RX (DMA wrote, CPU reads): <code>SCB_InvalidateDCache_by_Addr((uint32_t*)buf, len);</code> after DMA completes.</li>
+<li>Keep DMA buffers 32-byte aligned and length a multiple of 32 (cache line) to avoid clobbering neighbors.</li>
+<li>Alternative: carve a non-cacheable MPU region for all DMA buffers (simplest for an FC — set it once).</li>
+</ul>
+</li>
+<li>Buffers must be in SRAM1/SRAM2, never DTCM/ITCM (DMA can’t reach TCM). See <code>01-memory-map.md</code>.</li>
+</ul>
+<h2 id="exti-for-gyro-data-ready-pe1"><a class="header" href="#exti-for-gyro-data-ready-pe1">EXTI for gyro data-ready (PE1)</a></h2>
+<ol>
+<li><code>RCC-&gt;APB2ENR |= RCC_APB2ENR_SYSCFGEN;</code></li>
+<li><code>SYSCFG-&gt;EXTICR[0]</code> line1 field (bits[7:4]) = port E (=4).</li>
+<li><code>EXTI-&gt;IMR |= (1&lt;&lt;1); EXTI-&gt;RTSR |= (1&lt;&lt;1);</code> (rising edge data-ready).</li>
+<li><code>NVIC_EnableIRQ(EXTI1_IRQn);</code> In <code>EXTI1_IRQHandler</code>: <code>EXTI-&gt;PR = (1&lt;&lt;1);</code> to clear, then read gyro over SPI4.</li>
+</ol>
+<h2 id="fpu-1"><a class="header" href="#fpu-1">FPU</a></h2>
+<p>M7 has double-precision FPU. Build <code>-mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard</code>. Startup enables CP10/CP11.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stm32f745--usartuart"><a class="header" href="#stm32f745--usartuart">STM32F745 — USART/UART</a></h1>
+<p>F7 USART is the <strong>same “modern” peripheral as the L4</strong> (ISR/RDR/TDR, not SR/DR). Full register/init explanation in <code>../l432kc/05-uart.md</code>. F745 specifics below.</p>
+<h2 id="the-7-ports-and-their-pins-this-board"><a class="header" href="#the-7-ports-and-their-pins-this-board">The 7 ports and their pins (this board)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>UART</th><th>Base</th><th>TX</th><th>RX</th><th>Bus / clock</th></tr>
+</thead>
+<tbody>
+<tr><td>USART1</td><td>0x4001_1000</td><td>PA9</td><td>PA10</td><td>APB2 (108 MHz)</td></tr>
+<tr><td>USART2</td><td>0x4000_4400</td><td>PD5</td><td>PD6</td><td>APB1 (54 MHz)</td></tr>
+<tr><td>USART3</td><td>0x4000_4800</td><td>PB10</td><td>PB11</td><td>APB1 (54 MHz)</td></tr>
+<tr><td>UART4</td><td>0x4000_4C00</td><td>PA0</td><td>PA1</td><td>APB1</td></tr>
+<tr><td>UART5</td><td>0x4000_5000</td><td>PC12</td><td>PD2</td><td>APB1</td></tr>
+<tr><td>USART6</td><td>0x4001_1400</td><td>PC6</td><td>PC7</td><td>APB2</td></tr>
+<tr><td>UART7</td><td>0x4000_7800</td><td>PE8</td><td>PE7</td><td>APB1</td></tr>
+<tr><td>All TX/RX pins are <strong>AF7</strong> except UART4/5/7/8 which are often <strong>AF8</strong> — verify per pin in the datasheet AF table.</td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="baud-oversampling-16"><a class="header" href="#baud-oversampling-16">Baud (oversampling 16)</a></h2>
+<p><code>BRR = f_CK / baud</code>. f_CK = the APB clock feeding that USART (USART1/6 = 108 MHz, others = 54 MHz), unless remapped via <code>RCC-&gt;DCKCFGR2</code> USARTxSEL.</p>
+<ul>
+<li>USART1 @115200: <code>BRR = 108000000/115200 ≈ 938</code></li>
+<li>USART3 @115200: <code>BRR = 54000000/115200 ≈ 469</code></li>
+</ul>
+<h2 id="typical-fc-uses-on-this-board"><a class="header" href="#typical-fc-uses-on-this-board">Typical FC uses on this board</a></h2>
+<ul>
+<li><strong>DJI O4</strong> air unit: one UART at 115200 running MSP DisplayPort (OSD) + MSP telemetry. (Pick UART1/2 per the leaflet.)</li>
+<li><strong>ELRS/CRSF receiver</strong>: a UART at 420000 baud, half-duplex or separate TX/RX.</li>
+<li><strong>GPS</strong>: a UART at 9600/115200 (NMEA/UBX).</li>
+<li><strong>SmartAudio/Tramp VTX</strong>: a TX pin.
+USART3 is the only port with <strong>full RX+TX DMA</strong> — good for the highest-rate link (e.g. CRSF). Others have TX DMA only; UART5/7 none (poll or RXNE IRQ).</li>
+</ul>
+<h2 id="init-identical-to-l4-see-that-file-just-different-base--af--f_ck"><a class="header" href="#init-identical-to-l4-see-that-file-just-different-base--af--f_ck">Init: identical to L4 (see that file), just different base + AF + f_CK</a></h2>
+<pre><code class="language-c">RCC-&gt;APB2ENR |= RCC_APB2ENR_USART1EN;
+RCC-&gt;AHB1ENR |= RCC_AHB1ENR_GPIOAEN;       // PA9/PA10
+// PA9,PA10 = AF7
+USART1-&gt;BRR = 108000000u/115200u;
+USART1-&gt;CR1 = USART_CR1_TE | USART_CR1_RE | USART_CR1_UE;
+</code></pre>
+<p>For CRSF (half-duplex on one pin) set <code>CR3 HDSEL</code>. For inverted SBUS set <code>CR2 RXINV/TXINV</code> + <code>CR1 M</code>/parity as needed.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stm32f745--spi-gyro--dataflash"><a class="header" href="#stm32f745--spi-gyro--dataflash">STM32F745 — SPI (gyro + dataflash)</a></h1>
+<p>F7 SPI register model = <strong>same as L4</strong> (CR1/CR2 with DS + FRXTH, 8-bit byte access to DR). See <code>../l432kc/06-spi.md</code> for the mechanics. Board buses below.</p>
+<h2 id="buses-on-this-board"><a class="header" href="#buses-on-this-board">Buses on this board</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Bus</th><th>Base</th><th>SCK</th><th>MISO</th><th>MOSI</th><th>CS (GPIO)</th><th>Device</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>SPI4</strong></td><td>0x4001_3400</td><td>PE2</td><td>PE5</td><td>PE6</td><td>PE4</td><td><strong>Gyro/Accel</strong> (MPU6000 or ICM-42688-P), INT=PE1</td></tr>
+<tr><td>SPI1</td><td>0x4001_3000</td><td>PA5</td><td>PA6</td><td>PA7</td><td>PA4</td><td>W25Q128 blackbox flash</td></tr>
+<tr><td>SPI2</td><td>0x4000_3800</td><td>PB13</td><td>PB14</td><td>PB15</td><td>PB12</td><td>MAX7456 OSD (unused with O4)</td></tr>
+<tr><td>SPI1/SPI4 are APB2 (108 MHz); SPI2 is APB1 (54 MHz). BR field divides that clock.</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="gyro-init-notes-the-part-the-fc-actually-depends-on"><a class="header" href="#gyro-init-notes-the-part-the-fc-actually-depends-on">Gyro init notes (the part the FC actually depends on)</a></h2>
+<p><strong>Detect chip</strong> by WHO_AM_I:</p>
+<ul>
+<li>MPU6000: reg <code>0x75</code> returns <code>0x68</code>. Config writes at ≤1 MHz SPI; sensor reads up to 20 MHz.</li>
+<li>ICM-42688-P: reg <code>0x75</code> returns <code>0x47</code>. SPI up to ~24 MHz.</li>
+</ul>
+<pre><code class="language-c">RCC-&gt;APB2ENR |= RCC_APB2ENR_SPI4EN;
+// PE2/5/6 AF5, PE4 GPIO CS (see 03-gpio.md)
+SPI4-&gt;CR1 = SPI_CR1_MSTR | (5u&lt;&lt;SPI_CR1_BR_Pos)   // start slow: 108MHz/64 ~1.7MHz for config
+          | SPI_CR1_SSM | SPI_CR1_SSI | SPI_CR1_CPOL | SPI_CR1_CPHA; // mode 3 (MPU6000)
+SPI4-&gt;CR2 = (7u&lt;&lt;SPI_CR2_DS_Pos) | SPI_CR2_FRXTH;  // 8-bit
+SPI4-&gt;CR1 |= SPI_CR1_SPE;
+
+// register read: MSB of address set = read
+uint8_t reg_read(uint8_t reg){
+    GPIOE-&gt;BSRR = (1u&lt;&lt;(4+16));                    // CS low
+    spi_xfer(reg | 0x80); uint8_t v = spi_xfer(0xFF);
+    GPIOE-&gt;BSRR = (1u&lt;&lt;4);                          // CS high
+    return v;
+}
+</code></pre>
+<p>After config, you can raise the clock (lower BR) for fast sensor reads (accel/gyro/temp burst). Use SPI4 RX+TX DMA for the burst if you want zero-CPU sampling — remember M7 cache maintenance on the RX buffer (<code>01-memory-map.md</code>).</p>
+<h2 id="dataflash-w25q128-on-spi1"><a class="header" href="#dataflash-w25q128-on-spi1">Dataflash (W25Q128 on SPI1)</a></h2>
+<p>Standard 0x9F JEDEC ID, 0x03 read / 0x02 page-program / 0x06 WREN / 0x20 sector-erase. CS = PA4. Used for blackbox logging.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stm32f745--i2c-barometer--compass"><a class="header" href="#stm32f745--i2c-barometer--compass">STM32F745 — I2C (barometer / compass)</a></h1>
+<p>I2C1 = <code>0x4000_5400</code> (APB1). F7 I2C is the <strong>V2 timing-register peripheral, identical to the L4</strong> — full register/sequence explanation in <code>../l432kc/07-i2c.md</code>. Board specifics below.</p>
+<h2 id="bus-on-this-board"><a class="header" href="#bus-on-this-board">Bus on this board</a></h2>
+<ul>
+<li><strong>I2C1</strong>: SCL=PB6, SDA=PB7, <strong>AF4</strong>, open-drain + pull-ups.</li>
+<li>Devices: barometer (BMP280 @ 0x76/0x77, or DPS310 @ 0x76/0x77), optional external magnetometer/compass.</li>
+<li>Kernel clock = APB1 (54 MHz) unless remapped via <code>RCC-&gt;DCKCFGR2 I2C1SEL</code>.</li>
+</ul>
+<h2 id="init"><a class="header" href="#init">Init</a></h2>
+<pre><code class="language-c">RCC-&gt;APB1ENR |= RCC_APB1ENR_I2C1EN;
+RCC-&gt;AHB1ENR |= RCC_AHB1ENR_GPIOBEN;
+GPIOB-&gt;MODER  = (GPIOB-&gt;MODER &amp; ~((3u&lt;&lt;(6*2))|(3u&lt;&lt;(7*2)))) | (2u&lt;&lt;(6*2))|(2u&lt;&lt;(7*2));
+GPIOB-&gt;OTYPER |= (1u&lt;&lt;6)|(1u&lt;&lt;7);                 // open-drain
+GPIOB-&gt;AFR[0] = (GPIOB-&gt;AFR[0] &amp; ~((0xFu&lt;&lt;(6*4))|(0xFu&lt;&lt;(7*4)))) | (4u&lt;&lt;(6*4))|(4u&lt;&lt;(7*4));
+I2C1-&gt;TIMINGR = 0x10C08DCF;  // ~100 kHz @ 54 MHz — VERIFY with ST timing tool / RM table
+I2C1-&gt;CR1 = I2C_CR1_PE;
+</code></pre>
+<p>The <code>TIMINGR</code> value depends on the 54 MHz kernel clock — recompute (grep RM0385 “I2C_TIMINGR” examples or use STM32CubeMX I2C timing). 400 kHz fast-mode is fine for baro.</p>
+<h2 id="baro-read-pattern"><a class="header" href="#baro-read-pattern">Baro read pattern</a></h2>
+<ol>
+<li>Write register pointer (sensor’s data reg), repeated-start, read N bytes.</li>
+<li>BMP280: read calibration 0x88.., then 0xF7 burst (press+temp). DPS310: read coeffs then 0x00.. results.</li>
+</ol>
+<p>See <code>../l432kc/07-i2c.md</code> for the CR2/NBYTES/AUTOEND master-transfer code — it is byte-for-byte the same peripheral.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stm32f745--timers-dshot-motor-output-rc-input"><a class="header" href="#stm32f745--timers-dshot-motor-output-rc-input">STM32F745 — timers, DShot motor output, RC input</a></h1>
+<p>Timer register model = same as L4 (<code>../l432kc/08-timers.md</code>). Here: how the <strong>4-in-1 ESC</strong> and <strong>RC input</strong> map to timers on this board, and DShot.</p>
+<h2 id="motor--timer-channel-map-primary-4"><a class="header" href="#motor--timer-channel-map-primary-4">Motor → timer channel map (primary 4)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Motor</th><th>Pin</th><th>Timer</th><th>Channel</th><th>AF</th><th>DMA (for DShot)</th></tr>
+</thead>
+<tbody>
+<tr><td>M1</td><td>PB0</td><td>TIM3</td><td>CH3</td><td>AF2</td><td>DMA1 Stream7 Ch5</td></tr>
+<tr><td>M2</td><td>PB1</td><td>TIM3</td><td>CH4</td><td>AF2</td><td>DMA1 Stream2 Ch5</td></tr>
+<tr><td>M3</td><td>PE9</td><td>TIM1</td><td>CH1</td><td>AF1</td><td>DMA2 Stream3 Ch6</td></tr>
+<tr><td>M4</td><td>PE11</td><td>TIM1</td><td>CH2</td><td>AF1</td><td>DMA2 Stream6/2 Ch6</td></tr>
+<tr><td>TIM3 is on APB1 → timer clock 108 MHz. TIM1 is on APB2 → timer clock 216 MHz. <strong>Account for the different timer clocks when computing ARR for the same DShot bitrate on TIM1 vs TIM3.</strong></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="pwm-simple-eg-servoold-esc"><a class="header" href="#pwm-simple-eg-servoold-esc">PWM (simple, e.g. servo/old ESC)</a></h2>
+<p>1 MHz tick, 50 Hz frame, 1000–2000 µs pulse — see L4 PWM example; for TIM1 also set <code>BDTR.MOE</code>.</p>
+<h2 id="dshot-digital-esc-protocol--what-am32-expects"><a class="header" href="#dshot-digital-esc-protocol--what-am32-expects">DShot (digital ESC protocol — what AM32 expects)</a></h2>
+<p>DShot encodes 16 bits as PWM pulses at a fixed bit period; you DMA a per-bit duty array into <code>TIMx-&gt;CCRn</code> via the timer’s DMA request, one timer update per bit.</p>
+<ul>
+<li>DShot300 = 300 kbit/s → bit period = T_timerclk×(ARR+1). Pick ARR so <code>(ARR+1) = f_tim / 300000</code>.
+<ul>
+<li>TIM1 (216 MHz): ARR+1 = 720. TIM3 (108 MHz): ARR+1 = 360.</li>
+</ul>
+</li>
+<li>Bit “0” ≈ 37% high, bit “1” ≈ 75% high → CCR = round(0.37×period) or 0.75×period.</li>
+<li>Frame = 11 throttle bits + 1 telemetry + 4 CRC = 16 bits, MSB first, plus a reset/idle gap.</li>
+<li>DMA: build a <code>uint32_t dshot[16+pad]</code> of CCR values, enable <code>TIMx-&gt;DIER |= CCxDE</code> (capture/compare DMA), point the stream at <code>&amp;TIMx-&gt;CCRn</code>, trigger per update. <strong>M7: clean D-cache on the buffer before DMA.</strong></li>
+<li>The hwdef lists the exact DMA stream/channel per motor pin (table above) — use those; they’re conflict-free.</li>
+</ul>
+<blockquote>
+<p>Alternative the board supports: <code>dshot_bitbang</code> (GPIO + timer, no per-channel DMA) — BF config has it OFF here, so use timer-DMA DShot.</p>
+</blockquote>
+<h2 id="rc-input"><a class="header" href="#rc-input">RC input</a></h2>
+<p>PPM/serial-RX header = PE13 (TIM1_CH3) — usable as input capture for PPM, or just use a UART for SBUS/CRSF (preferred). For input capture see L4 timers doc.</p>
+<h2 id="led-strip-ws2812"><a class="header" href="#led-strip-ws2812">LED strip (WS2812)</a></h2>
+<p>PD12 = TIM4_CH1 (AF2), DMA1 Stream0 Ch2 — same timer-DMA-to-CCR technique as DShot, 800 kHz bit clock.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stm32f745--adc-battery--current--rssi"><a class="header" href="#stm32f745--adc-battery--current--rssi">STM32F745 — ADC (battery / current / RSSI)</a></h1>
+<p>ADC1 = <code>0x4001_2000</code> (APB2). 12-bit. <strong>F7 ADC = classic F4-style</strong> (SR/CR1/CR2/SQR/SMPR/DR), simpler than the L4 ADC — no deep-power-down/voltage-regulator dance. Ref RM0385 §15.</p>
+<h2 id="board-analog-inputs"><a class="header" href="#board-analog-inputs">Board analog inputs</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Signal</th><th>Pin</th><th>ADC1 channel</th></tr>
+</thead>
+<tbody>
+<tr><td>VBAT</td><td>PC3</td><td>IN13</td></tr>
+<tr><td>Current</td><td>PC2</td><td>IN12</td></tr>
+<tr><td>RSSI</td><td>PC5</td><td>IN15</td></tr>
+<tr><td>DMA: ADC1 → <strong>DMA2 Stream4 Channel0</strong> (from hwdef). BF <code>ibata_scale=175</code>, <code>vbat</code> via resistor divider (scale per board, ~110).</td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="minimal-multi-channel--dma-continuous-circular--ideal-for-fc-telemetry"><a class="header" href="#minimal-multi-channel--dma-continuous-circular--ideal-for-fc-telemetry">Minimal multi-channel + DMA (continuous, circular) — ideal for FC telemetry</a></h2>
+<pre><code class="language-c">RCC-&gt;APB2ENR |= RCC_APB2ENR_ADC1EN;
+RCC-&gt;AHB1ENR |= RCC_AHB1ENR_DMA2EN;
+// PC2,PC3,PC5 = analog: GPIOC MODER = 11 for those pins
+GPIOC-&gt;MODER |= (3u&lt;&lt;(2*2))|(3u&lt;&lt;(3*2))|(3u&lt;&lt;(5*2));
+
+ADC1-&gt;SMPR1 = /* long sampling time for channels 12,13,15 */ 0x07u*(...);
+ADC1-&gt;SQR1  = (3-1) &lt;&lt; ADC_SQR1_L_Pos;          // 3 conversions
+ADC1-&gt;SQR3  = (13&lt;&lt;0) | (12&lt;&lt;5) | (15&lt;&lt;10);      // SQ1=IN13,SQ2=IN12,SQ3=IN15
+ADC1-&gt;CR1   = ADC_CR1_SCAN;
+ADC1-&gt;CR2   = ADC_CR2_DMA | ADC_CR2_DDS | ADC_CR2_CONT | ADC_CR2_ADON;
+
+// DMA2 Stream4 Ch0 -&gt; &amp;ADC1-&gt;DR -&gt; uint16_t adc[3] (circular)
+DMA2_Stream4-&gt;PAR  = (uint32_t)&amp;ADC1-&gt;DR;
+DMA2_Stream4-&gt;M0AR = (uint32_t)adc;
+DMA2_Stream4-&gt;NDTR = 3;
+DMA2_Stream4-&gt;CR = (0u&lt;&lt;DMA_SxCR_CHSEL_Pos)      // channel 0
+   | DMA_SxCR_MINC | DMA_SxCR_CIRC
+   | (1u&lt;&lt;DMA_SxCR_MSIZE_Pos) | (1u&lt;&lt;DMA_SxCR_PSIZE_Pos)  // 16-bit
+   | DMA_SxCR_EN;
+ADC1-&gt;CR2 |= ADC_CR2_SWSTART;
+</code></pre>
+<p><code>adc[0..2]</code> then continuously holds VBAT/Current/RSSI counts. Convert: <code>volts = adc*3.3/4096 * divider</code>.</p>
+<blockquote>
+<p>M7 cache: if you read <code>adc[]</code> and it was DMA-filled, either make it non-cacheable (MPU) or invalidate D-cache. For a small 16-bit telemetry buffer the MPU-non-cacheable approach is cleanest.</p>
+</blockquote>
+<p>VREFINT / temp sensor enabled via <code>ADC-&gt;CCR</code> (common reg) if you want absolute VDDA calibration.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stm32f745--dma-stream-model"><a class="header" href="#stm32f745--dma-stream-model">STM32F745 — DMA (stream model)</a></h1>
+<p>DMA1 = <code>0x4002_6000</code>, DMA2 = <code>0x4002_6400</code> (AHB1). <strong>F7 uses the stream+channel model</strong> (8 streams per controller, each can map one of 8 request channels) — different from the L4 channel/CSELR model. Ref RM0385 §8.</p>
+<h2 id="per-stream-registers-dma1_stream0--dma2_stream7"><a class="header" href="#per-stream-registers-dma1_stream0--dma2_stream7">Per-stream registers (<code>DMA1_Stream0</code> … <code>DMA2_Stream7</code>)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Reg</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>CR</td><td>EN(0), DMEIE/TEIE/HTIE/TCIE, DIR[7:6] (00 P→M, 01 M→P), CIRC(8), PINC(9), MINC(10), PSIZE[12:11], MSIZE[14:13], PL[17:16] prio, <strong>CHSEL[27:25]</strong> request channel, DBM double-buffer</td></tr>
+<tr><td>NDTR</td><td>item count</td></tr>
+<tr><td>PAR</td><td>peripheral address</td></tr>
+<tr><td>M0AR / M1AR</td><td>memory address(es)</td></tr>
+<tr><td>FCR</td><td>FIFO control (DMDIS, FTH)</td></tr>
+<tr><td>Status/clear: <code>DMA1-&gt;LISR/HISR</code> (read), <code>DMA1-&gt;LIFCR/HIFCR</code> (clear) — flags grouped 0–3 / 4–7.</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="the-boards-pre-resolved-streamchannel-map-use-these--conflict-free"><a class="header" href="#the-boards-pre-resolved-streamchannel-map-use-these--conflict-free">The board’s pre-resolved stream/channel map (use these — conflict-free)</a></h2>
+<p>From hwdef:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Use</th><th>Stream</th><th>Ch</th></tr>
+</thead>
+<tbody>
+<tr><td>ADC1</td><td>DMA2 Stream4</td><td>0</td></tr>
+<tr><td>M1 PB0 (TIM3_CH3)</td><td>DMA1 Stream7</td><td>5</td></tr>
+<tr><td>M2 PB1 (TIM3_CH4)</td><td>DMA1 Stream2</td><td>5</td></tr>
+<tr><td>M3 PE9 (TIM1_CH1)</td><td>DMA2 Stream3</td><td>6</td></tr>
+<tr><td>M4 PE11 (TIM1_CH2)</td><td>DMA2 Stream2</td><td>6</td></tr>
+<tr><td>LED strip PD12 (TIM4_CH1)</td><td>DMA1 Stream0</td><td>2</td></tr>
+<tr><td>For UART/SPI request→stream/channel options not listed here, grep RM0385 “DMA request mapping” tables — but note this board’s BF/hwdef already chose non-conflicting ones for the FC roles.</td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="setup-pattern-memoryperipheral-eg-dshot-to-tim1_ch1"><a class="header" href="#setup-pattern-memoryperipheral-eg-dshot-to-tim1_ch1">Setup pattern (memory→peripheral, e.g. DShot to TIM1_CH1)</a></h2>
+<pre><code class="language-c">RCC-&gt;AHB1ENR |= RCC_AHB1ENR_DMA2EN;
+DMA2_Stream3-&gt;PAR  = (uint32_t)&amp;TIM1-&gt;CCR1;
+DMA2_Stream3-&gt;M0AR = (uint32_t)dshot_buf;       // in SRAM1, 32-byte aligned
+DMA2_Stream3-&gt;NDTR = DSHOT_LEN;
+DMA2_Stream3-&gt;CR = (6u&lt;&lt;DMA_SxCR_CHSEL_Pos)
+   | (1u&lt;&lt;DMA_SxCR_DIR_Pos)                      // mem-&gt;periph
+   | DMA_SxCR_MINC
+   | (2u&lt;&lt;DMA_SxCR_PSIZE_Pos) | (2u&lt;&lt;DMA_SxCR_MSIZE_Pos) // 32-bit
+   | DMA_SxCR_TCIE;
+SCB_CleanDCache_by_Addr((uint32_t*)dshot_buf, sizeof(dshot_buf)); // M7!
+TIM1-&gt;DIER |= TIM_DIER_CC1DE;                    // CC1 DMA request
+DMA2_Stream3-&gt;CR |= DMA_SxCR_EN;
+</code></pre>
+<h2 id="two-m7-rules-that-bite-repeat-from-01-memory-mapmd"><a class="header" href="#two-m7-rules-that-bite-repeat-from-01-memory-mapmd">Two M7 rules that bite (repeat from <code>01-memory-map.md</code>)</a></h2>
+<ol>
+<li>DMA buffers must be in <strong>SRAM1/SRAM2</strong>, never DTCM/ITCM.</li>
+<li>With D-cache on: <strong>clean</strong> before mem→periph, <strong>invalidate</strong> after periph→mem; 32-byte align + pad. Or put DMA buffers in an MPU non-cacheable region.</li>
+</ol>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stm32f745--flywoo-goku-gn745-aio-v3--one-page-cheatsheet"><a class="header" href="#stm32f745--flywoo-goku-gn745-aio-v3--one-page-cheatsheet">STM32F745 / Flywoo GOKU GN745 AIO V3 — one-page cheatsheet</a></h1>
+<p><strong>Core:</strong> Cortex-M7 @ 216 MHz · 1 MB flash @ <code>0x08000000</code> · 320 KB RAM (DTCM 64K @0x20000000, SRAM1 240K @0x20010000) · I+D cache. HSE <strong>8 MHz</strong>.
+<strong>Reset clock:</strong> HSI 16 MHz, flash 0 WS, clocks OFF.</p>
+<h2 id="bases-1"><a class="header" href="#bases-1">Bases</a></h2>
+<pre><code>RCC 0x40023800  GPIOA 0x40020000(+0x400/port)  DMA1 0x40026000  DMA2 0x40026400
+PWR 0x40007000  FLASH(reg) 0x40023C00          ADC1 0x40012000
+SPI4 0x40013400(gyro)  SPI1 0x40013000(flash)  SPI2 0x40003800(osd)
+USART1 0x40011000  USART3 0x40004800  I2C1 0x40005400  TIM1 0x40010000  TIM3 0x40000400
+</code></pre>
+<h2 id="bus-map-for-clock-enable"><a class="header" href="#bus-map-for-clock-enable">Bus map for clock-enable</a></h2>
+<ul>
+<li>AHB1: GPIOx, DMA1/2 → <code>RCC-&gt;AHB1ENR</code></li>
+<li>APB1 (54 MHz): USART2/3, UART4/5/7, I2C1, TIM2-5, PWR → <code>RCC-&gt;APB1ENR</code></li>
+<li>APB2 (108 MHz): USART1/6, SPI1/4, ADC1, TIM1/8, SYSCFG → <code>RCC-&gt;APB2ENR</code></li>
+<li>TIM clocks doubled: APB1 TIM=108 MHz, APB2 TIM=216 MHz.</li>
+</ul>
+<h2 id="216-mhz-recipe-hse-8"><a class="header" href="#216-mhz-recipe-hse-8">216 MHz recipe (HSE 8)</a></h2>
+<p>PWR VOS=scale1 → HSEON → ODEN/ODSWEN (wait ODRDY/ODSWRDY) → FLASH 7WS+ART → PLL(src=HSE,M=4,N=216,P=2,Q=9) → HPRE/1,PPRE1/4,PPRE2/2 → SW=PLL → enable I/D cache. (see <code>02-rcc-clocks.md</code>)</p>
+<h2 id="board-pin-quick-ref"><a class="header" href="#board-pin-quick-ref">Board pin quick-ref</a></h2>
+<pre><code>GYRO  SPI4  SCK PE2 MISO PE5 MOSI PE6 CS PE4 INT PE1   (MPU6000 0x68 / ICM42688 0x47)
+FLASH SPI1  SCK PA5 MISO PA6 MOSI PA7 CS PA4           (W25Q128)
+OSD   SPI2  SCK PB13 MISO PB14 MOSI PB15 CS PB12       (MAX7456, unused w/ O4)
+BARO  I2C1  SCL PB6 SDA PB7                            (BMP280/DPS310)
+MOTORS M1 PB0 TIM3CH3 | M2 PB1 TIM3CH4 | M3 PE9 TIM1CH1 | M4 PE11 TIM1CH2
+ADC   VBAT PC3(IN13) CURR PC2(IN12) RSSI PC5(IN15)  -&gt; DMA2 S4 C0
+UARTs 1:PA9/PA10 2:PD5/PD6 3:PB10/PB11(fullDMA) 4:PA0/PA1 5:PC12/PD2 6:PC6/PC7 7:PE8/PE7
+LED strip PD12 TIM4CH1 | Beeper PD15 | SWD PA13/PA14
+</code></pre>
+<h2 id="m7-gotchas"><a class="header" href="#m7-gotchas">M7 gotchas</a></h2>
+<ul>
+<li>DMA buffers in SRAM1/2 only (not DTCM/ITCM).</li>
+<li>D-cache on: clean before TX-DMA, invalidate after RX-DMA; 32-byte align. Or MPU non-cacheable region.</li>
+<li>TIM1(APB2)=216 MHz vs TIM3(APB1)=108 MHz → different ARR for same DShot rate.</li>
+</ul>
+<h2 id="grep-recipes-2"><a class="header" href="#grep-recipes-2">Grep recipes</a></h2>
+<pre><code>grep "define SPI4_BASE" _src/stm32f745xx.h
+grep -A45 "} DMA_Stream_TypeDef" _src/stm32f745xx.h
+grep "_IRQn" _src/stm32f745xx.h | grep -iE "spi4|tim1|dma2_stream4|exti1"
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-c22b7243.js"></script>
+
+        <!-- Custom JS scripts -->
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+
+    </div>
+    </body>
+</html>
