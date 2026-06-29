@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-587b038f.js";
+            window.path_to_searchindex_js = "../searchindex-ed9bd562.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-f21aa6dc.js"></script>
@@ -195,6 +195,84 @@ Sources: <code>_src/datasheet.txt</code> (DS11451), <code>_src/rm0394-reference.
 </tbody>
 </table>
 </div>
+<h2 id="silkscreen-names--mcu-pins--registers"><a class="header" href="#silkscreen-names--mcu-pins--registers">Silkscreen names → MCU pins → registers</a></h2>
+<p>The labels printed on the board (<code>LD3</code>, <code>D0</code>–<code>D13</code>, <code>A0</code>–<code>A7</code>) are <strong>board-level
+aliases</strong>, not MCU names. Each one resolves to an STM32 pin <code>Px y</code> (port <code>x</code>, bit <code>y</code>),
+and <em>that</em> is what maps to registers: a pin <code>Px y</code> lives in GPIO port <strong><code>x</code></strong>, controlled
+by <strong>bit <code>y</code></strong> of that port’s registers (<code>MODER</code> uses bits <code>[2y+1:2y]</code>, <code>ODR</code>/<code>IDR</code>/<code>BSRR</code>
+use bit <code>y</code>). So driving any labelled pad is always: enable the port clock in <code>RCC</code>, then
+touch bit <code>y</code> of <code>GPIOx</code>.</p>
+<h3 id="gpio-port-base-addresses-ahb2-ahb2periph_base--0x48000000"><a class="header" href="#gpio-port-base-addresses-ahb2-ahb2periph_base--0x48000000">GPIO port base addresses (AHB2, <code>AHB2PERIPH_BASE = 0x48000000</code>)</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Port</th><th>Base address</th><th>RCC enable bit</th></tr>
+</thead>
+<tbody>
+<tr><td>GPIOA</td><td><code>0x4800_0000</code></td><td><code>RCC_AHB2ENR.GPIOAEN</code> (bit 0)</td></tr>
+<tr><td>GPIOB</td><td><code>0x4800_0400</code></td><td><code>RCC_AHB2ENR.GPIOBEN</code> (bit 1)</td></tr>
+<tr><td>GPIOC</td><td><code>0x4800_0800</code></td><td><code>RCC_AHB2ENR.GPIOCEN</code> (bit 2)</td></tr>
+<tr><td>GPIOH</td><td><code>0x4800_1C00</code></td><td><code>RCC_AHB2ENR.GPIOHEN</code> (bit 7)</td></tr>
+</tbody>
+</table>
+</div>
+<p>Register layout within a port (offsets from base): <code>MODER 0x00</code>, <code>OTYPER 0x04</code>,
+<code>OSPEEDR 0x08</code>, <code>PUPDR 0x0C</code>, <code>IDR 0x10</code>, <code>ODR 0x14</code>, <code>BSRR 0x18</code>, <code>AFRL 0x20</code>, <code>AFRH 0x24</code>.
+See <code>03-gpio.md</code> for bit-field details.</p>
+<p><strong>Worked example — <code>LD3</code> (= <code>D13</code> = <code>PB3</code>):</strong> port B → base <code>0x4800_0400</code>, bit 3.
+Output mode: <code>GPIOB-&gt;MODER &amp;= ~(0b11&lt;&lt;6); GPIOB-&gt;MODER |= (0b01&lt;&lt;6);</code>. Set high:
+<code>GPIOB-&gt;BSRR = (1&lt;&lt;3);</code> Set low: <code>GPIOB-&gt;BSRR = (1&lt;&lt;19);</code> (reset bits are <code>y+16</code>).</p>
+<h3 id="leds"><a class="header" href="#leds">LEDs</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Label</th><th>Color</th><th>STM32 pin</th><th>Driven by</th><th>User-controllable?</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>LD1</strong> (COM)</td><td>tricolor</td><td>—</td><td>ST-LINK MCU</td><td><strong>No</strong> — USB comm status, not wired to the STM32L432.</td></tr>
+<tr><td><strong>LD2</strong> (PWR)</td><td>red</td><td>—</td><td>power rail</td><td><strong>No</strong> — lights when +5 V present.</td></tr>
+<tr><td><strong>LD3</strong> (user)</td><td>green</td><td><strong>PB3</strong></td><td>STM32 GPIO</td><td><strong>Yes</strong> — <code>GPIOB</code> bit 3, active high (via SB15). The blink target.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Only <strong>LD3</strong> touches an MCU register. <code>LD3</code> is the same net as Arduino <code>D13</code> (SB15 ON).</p>
+<h3 id="arduino-nano-headers-cn3-left-cn4-right"><a class="header" href="#arduino-nano-headers-cn3-left-cn4-right">Arduino Nano headers (CN3 left, CN4 right)</a></h3>
+<p><code>Dn</code>/<code>An</code> are silkscreen labels; the register column is the GPIO port+bit you actually write.
+<code>A</code>-pins double as <code>ADC1</code> channels (analog) when configured as analog inputs.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Label</th><th>STM32 pin</th><th>GPIO reg (port, bit)</th><th>Alt function</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td>D0</td><td>PA10</td><td>GPIOA, 10</td><td>USART1_RX</td><td></td></tr>
+<tr><td>D1</td><td>PA9</td><td>GPIOA, 9</td><td>USART1_TX</td><td></td></tr>
+<tr><td>D2</td><td>PA12</td><td>GPIOA, 12</td><td>—</td><td></td></tr>
+<tr><td>D3</td><td>PB0</td><td>GPIOB, 0</td><td>TIM1_CH2N</td><td>PWM (inverted ch)</td></tr>
+<tr><td>D4</td><td>PB7</td><td>GPIOB, 7</td><td>I2C1_SDA (SB18)</td><td>shared with A4; see SB18</td></tr>
+<tr><td>D5</td><td>PB6</td><td>GPIOB, 6</td><td>TIM16_CH1N / I2C1_SCL (SB16)</td><td>shared with A5; see SB16</td></tr>
+<tr><td>D6</td><td>PB1</td><td>GPIOB, 1</td><td>TIM1_CH3N</td><td>PWM (inverted ch)</td></tr>
+<tr><td>D7</td><td>PC14</td><td>GPIOC, 14</td><td>—</td><td>shared with OSC32_IN (LSE)</td></tr>
+<tr><td>D8</td><td>PC15</td><td>GPIOC, 15</td><td>—</td><td>shared with OSC32_OUT (LSE)</td></tr>
+<tr><td>D9</td><td>PA8</td><td>GPIOA, 8</td><td>TIM1_CH1</td><td>PWM</td></tr>
+<tr><td>D10</td><td>PA11</td><td>GPIOA, 11</td><td>SPI1_CS (GPIO) / TIM1_CH4</td><td>CS is plain GPIO</td></tr>
+<tr><td>D11</td><td>PB5</td><td>GPIOB, 5</td><td>SPI1_MOSI</td><td>no PWM</td></tr>
+<tr><td>D12</td><td>PB4</td><td>GPIOB, 4</td><td>SPI1_MISO</td><td></td></tr>
+<tr><td>D13</td><td>PB3</td><td>GPIOB, 3</td><td>SPI1_SCK</td><td>also drives <strong>LD3</strong></td></tr>
+<tr><td>A0</td><td>PA0</td><td>GPIOA, 0</td><td>ADC1_IN5</td><td></td></tr>
+<tr><td>A1</td><td>PA1</td><td>GPIOA, 1</td><td>ADC1_IN6</td><td></td></tr>
+<tr><td>A2</td><td>PA3</td><td>GPIOA, 3</td><td>ADC1_IN8</td><td></td></tr>
+<tr><td>A3</td><td>PA4</td><td>GPIOA, 4</td><td>ADC1_IN9</td><td></td></tr>
+<tr><td>A4</td><td>PA5</td><td>GPIOA, 5</td><td>ADC1_IN10 / I2C1_SDA (SB18)</td><td>I2C vs D4, per SB18</td></tr>
+<tr><td>A5</td><td>PA6</td><td>GPIOA, 6</td><td>ADC1_IN11 / I2C1_SCL (SB16)</td><td>I2C vs D5, per SB16</td></tr>
+<tr><td>A6</td><td>PA7</td><td>GPIOA, 7</td><td>ADC1_IN12</td><td></td></tr>
+<tr><td>A7</td><td>PA2</td><td>GPIOA, 2</td><td>ADC1_IN7</td><td><strong>exclusive with VCP_TX</strong> (USART2_TX); can’t use both</td></tr>
+</tbody>
+</table>
+</div>
+<p>Power/reference pads (<code>VIN</code>, <code>+5V</code>, <code>+3V3</code>, <code>GND</code>, <code>AREF</code>, <code>RESET</code>) are not GPIO — they go
+to the power tree / <code>NRST</code>, not a register. ADC channel numbers are from the datasheet
+pinout; see <code>09-adc.md</code>.</p>
 <h2 id="power--programming"><a class="header" href="#power--programming">Power / programming</a></h2>
 <ul>
 <li>Powered over USB (ST-LINK). Default current limit: SB1 OFF = 300 mA max.</li>
